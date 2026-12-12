@@ -1,148 +1,420 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Tanha 💗</title>
+<title>Our Love Story ❤️</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- height:100vh;
- overflow:hidden;
+ background:#19091f;
+ color:white;
  font-family:Arial,sans-serif;
- background:linear-gradient(145deg,#ffd6e9,#f7a9d1,#dcb8ff);
- display:flex;
+ overflow:hidden;
+}
+.page{
+ display:none;
+ height:100vh;
+ width:100%;
+ padding:25px 18px;
+ text-align:center;
+ flex-direction:column;
  justify-content:center;
  align-items:center;
- text-align:center;
- color:#fff;
-}
-.card{
+ background:radial-gradient(circle,#64264f,#19091f);
  position:relative;
- z-index:2;
- width:90%;
- max-width:420px;
- padding:35px 15px;
+ overflow:hidden;
 }
-h1{
- color:#fff;
- font-size:30px;
- text-shadow:0 3px 12px #e75b9f;
+.page.active{display:flex;animation:show 1s}
+@keyframes show{
+ from{opacity:0;transform:scale(.95)}
+ to{opacity:1;transform:scale(1)}
 }
-.sub{color:#fff;font-size:15px}
-#heart{
- font-size:125px;
- display:block;
- margin:25px auto;
- filter:drop-shadow(0 8px 15px #e65b9d);
+h1{color:#ffafd1;text-shadow:0 0 20px pink}
+p{line-height:1.7}
+button,.pick{
+ border:0;
+ padding:13px 23px;
+ border-radius:30px;
+ background:#ff4f9a;
+ color:white;
+ font-size:16px;
+ margin:10px;
+ cursor:pointer;
+}
+.heart{
+ font-size:120px;
  animation:beat 1s infinite;
+ cursor:pointer;
 }
 @keyframes beat{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.17)}
+ 50%{transform:scale(1.2)}
 }
-#arrow{
- font-size:55px;
- border:0;
- background:#ffffff55;
- border-radius:50%;
- width:85px;
- height:85px;
- cursor:pointer;
- box-shadow:0 5px 20px #e65b9d66;
-}
-#arrow:active{transform:scale(.85)}
-.float{
+.rose{
  position:absolute;
- bottom:-40px;
- animation:rise linear infinite;
- opacity:.7;
+ font-size:28px;
+ animation:fall 5s linear forwards;
  pointer-events:none;
 }
-@keyframes rise{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+@keyframes fall{
+ from{transform:translateY(-100px) rotate(0);opacity:1}
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
 }
-#shot{
+.split{
+ animation:split 1.5s forwards;
+}
+@keyframes split{
+ to{transform:scale(0);opacity:0}
+}
+.photo{
+ width:125px;
+ height:165px;
+ object-fit:cover;
+ border:5px solid white;
+ border-radius:12px;
+ box-shadow:0 0 20px pink;
  position:absolute;
- font-size:45px;
- z-index:5;
- display:none;
+ bottom:-200px;
+ animation:photoUp 7s linear forwards;
 }
-.pop{
- animation:pop .5s forwards!important;
+@keyframes photoUp{
+ 0%{bottom:-200px;opacity:0;transform:rotate(-8deg)}
+ 15%{opacity:1}
+ 100%{bottom:110vh;opacity:0;transform:rotate(8deg)}
 }
-@keyframes pop{
- 0%{transform:scale(1)}
- 50%{transform:scale(1.6);opacity:.8}
- 100%{transform:scale(0);opacity:0}
+.frame{
+ width:min(85vw,350px);
+ height:240px;
+ border:5px solid white;
+ border-radius:20px;
+ object-fit:cover;
+ box-shadow:0 0 25px pink;
 }
-#next{
- display:none;
+.letter{
+ background:#fff0f5;
+ color:#9d285c;
+ padding:25px;
+ border-radius:15px;
+ width:min(85vw,350px);
+ min-height:140px;
+ font-size:19px;
+ box-shadow:0 0 20px pink;
 }
-#next h1{font-size:35px}
+.gift{
+ font-size:110px;
+ cursor:pointer;
+ animation:beat 1.5s infinite;
+}
+.hidden{display:none!important}
+.final{font-size:45px;color:pink}
+#counter{position:fixed;bottom:10px;left:0;width:100%;text-align:center;color:#ffd0e5;z-index:20;font-size:12px}
 </style>
 </head>
 
 <body>
+<div id="app">
 
-<div class="card" id="first">
- <h1>Hey Tanha! 💗</h1>
- <p class="sub">I made a little surprise for you...</p>
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<h1>Hey Beautiful! ❤️</h1>
+<div class="heart">💗</div>
+<h2>Someone Special Is Here...</h2>
+<p>A Little Surprise Just For You</p>
+<p>Get Ready! 💕</p>
+</section>
 
- <div id="heart">💗</div>
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<h1>Touch My Heart ❤️</h1>
+<div class="heart" id="touchHeart" onclick="breakHeart()">❤️</div>
+<p>একবার হার্টে টাচ করো...</p>
+</section>
 
- <p class="sub">Tap the arrow to begin ✨</p>
- <button id="arrow" onclick="start()">🏹</button>
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<h1>A Shower of Roses 🌹</h1>
+<div class="final">🌹 💗 🌹</div>
+<p>You Deserve All The Flowers</p>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<h1>Our Beautiful Pictures 📸</h1>
+<p>তোমার ছবিগুলো সিলেক্ট করো</p>
+<label class="pick">
+📷 Pick Photos
+<input type="file" id="photos" accept="image/*" multiple hidden>
+</label>
+<div id="photoArea" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"></div>
+<p id="photoMsg">ছবি সিলেক্ট করলে অটোমেটিক চলবে ❤️</p>
+<button onclick="startPhotos()">Start Memories 💗</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<h1>Your Beautiful Eyes 👀</h1>
+<video id="video" class="frame" controls playsinline></video>
+<label class="pick">
+🎬 Pick Video
+<input type="file" id="videoFile" accept="video/*" hidden>
+</label>
+<p>ভিডিও শেষ হলে পরের পেজে যাবে</p>
+<button onclick="next(6)">Skip Video →</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+<h1>Open My Letters 💌</h1>
+<div class="letter">
+<div id="letterText">তোমার জন্য একটি চিঠি আছে ❤️</div>
 </div>
+<button id="letterBtn" onclick="openLetter()">Open Letter 💌</button>
+<p id="letterCount"></p>
+</section>
 
-<div id="shot">➶</div>
+<!-- PAGE 7 -->
+<section class="page" id="p7">
+<h1>Your Favorite Song 🎵</h1>
+<div class="final">🎶 💗 🎶</div>
+<audio id="audio" controls></audio>
+<label class="pick">
+🎵 Pick Your Song
+<input type="file" id="songFile" accept="audio/*" hidden>
+</label>
+<p>গান শেষ হলে পরের পেজে যাবে</p>
+<button onclick="next(8)">Skip Song →</button>
+</section>
 
-<div class="card" id="next">
- <h1>Welcome Tanha! 🌸</h1>
- <p class="sub">Your little magical world begins now...</p>
- <div style="font-size:65px">🦋💗🌷</div>
+<!-- PAGE 8 -->
+<section class="page" id="p8">
+<h1>Our Little Memories 🥹</h1>
+<div class="final">💕 🌸 💕</div>
+<p>Some moments become beautiful memories.</p>
+<p>Some memories stay forever in the heart.</p>
+<button onclick="next(9)">Continue ❤️</button>
+</section>
+
+<!-- PAGE 9 -->
+<section class="page" id="p9">
+<h1>My Promises 🤝</h1>
+<div class="letter" id="promiseText">
+I will always try to make you smile. ❤️
+</div>
+<button onclick="nextPromise()">Next Promise 💗</button>
+</section>
+
+<!-- PAGE 10 -->
+<section class="page" id="p10">
+<h1>One Last Surprise 🎁</h1>
+<div class="gift" id="gift" onclick="openGift()">🎁</div>
+<p id="giftText">Open Your Surprise!</p>
+</section>
+
+<!-- PAGE 11 -->
+<section class="page" id="p11">
+<h1 class="final">Forever & Always ❤️</h1>
+<div class="heart">💗</div>
+<h2>You Are My Favorite Person</h2>
+<p>No Matter What Happens, You Will Always Be Special To Me.</p>
+<h1>I Love You! ❤️</h1>
+</section>
+
+<div id="counter">Page 1 / 11</div>
 </div>
 
 <script>
-function start(){
- const arrow=document.getElementById("shot");
- const heart=document.getElementById("heart");
+let current=1;
+let timer=null;
+let photoTimer=null;
+let photoFiles=[];
+let photoIndex=0;
 
- arrow.style.display="block";
- arrow.style.left="10%";
- arrow.style.top="65%";
+function next(n){
+ clearTimeout(timer);
+ clearInterval(photoTimer);
+ current=n;
 
- arrow.animate([
-  {left:"10%",top:"65%",transform:"rotate(-15deg)"},
-  {left:"48%",top:"35%",transform:"rotate(-15deg)"}
- ],{duration:650,fill:"forwards"});
+ document.querySelectorAll('.page').forEach(p=>{
+   p.classList.remove('active');
+ });
+
+ document.getElementById('p'+n).classList.add('active');
+ document.getElementById('counter').innerText='Page '+n+' / 11';
+
+ if(n===1) timer=setTimeout(()=>next(2),5000);
+ if(n===3){
+   startRoses();
+   timer=setTimeout(()=>next(4),6000);
+ }
+ if(n===5){
+   let v=document.getElementById('video');
+   if(v.src) v.play().catch(()=>{});
+ }
+ if(n===7){
+   let a=document.getElementById('audio');
+   if(a.src) a.play().catch(()=>{});
+ }
+ if(n===10){
+   timer=setTimeout(()=>{},100000);
+ }
+}
+
+function startRoses(){
+ let page=document.getElementById('p3');
+ let symbols=['🌹','🌸','💗','💕'];
+ let count=0;
+ let interval=setInterval(()=>{
+  let r=document.createElement('div');
+  r.className='rose';
+  r.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+  r.style.left=Math.random()*100+'%';
+  r.style.animationDuration=(3+Math.random()*3)+'s';
+  page.appendChild(r);
+  setTimeout(()=>r.remove(),6000);
+  count++;
+  if(count>35) clearInterval(interval);
+ },200);
+}
+
+function breakHeart(){
+ let h=document.getElementById('touchHeart');
+ h.classList.add('split');
+ for(let i=0;i<30;i++){
+  let r=document.createElement('div');
+  r.className='rose';
+  r.innerText=['🌹','❤️','💗','🌸'][i%4];
+  r.style.left=Math.random()*100+'%';
+  r.style.top=Math.random()*100+'%';
+  document.getElementById('p2').appendChild(r);
+ }
+ setTimeout(()=>next(3),1800);
+}
+
+/* Photos */
+document.getElementById('photos').onchange=function(e){
+ photoFiles=Array.from(e.target.files);
+ document.getElementById('photoMsg').innerText=
+ photoFiles.length+' টি ছবি সিলেক্ট হয়েছে ❤️';
+};
+
+function startPhotos(){
+ if(!photoFiles.length){
+  alert('আগে ছবি সিলেক্ট করো!');
+  return;
+ }
+ photoIndex=0;
+ showPhoto();
+}
+
+function showPhoto(){
+ if(current!==4 || !photoFiles.length) return;
+
+ let file=photoFiles[photoIndex];
+ let img=document.createElement('img');
+ let url=URL.createObjectURL(file);
+ img.src=url;
+ img.className='photo';
+ img.style.left=(10+Math.random()*65)+'%';
+ document.getElementById('photoArea').appendChild(img);
 
  setTimeout(()=>{
-  heart.classList.add("pop");
-  document.getElementById("first").style.opacity="0";
+  img.remove();
+  URL.revokeObjectURL(url);
+ },7500);
 
-  setTimeout(()=>{
-   document.getElementById("first").style.display="none";
-   arrow.style.display="none";
-   document.getElementById("next").style.display="block";
-  },500);
- },650);
+ photoIndex++;
+
+ if(photoIndex>=photoFiles.length){
+  photoTimer=setTimeout(()=>next(5),7500);
+ }else{
+  photoTimer=setTimeout(showPhoto,1500);
+ }
 }
 
-for(let i=0;i<18;i++){
- let s=document.createElement("span");
- s.className="float";
- s.innerHTML=["💗","💕","✨","🌸"][i%4];
- s.style.left=Math.random()*100+"%";
- s.style.animationDuration=(5+Math.random()*7)+"s";
- s.style.animationDelay=Math.random()*8+"s";
- s.style.fontSize=(15+Math.random()*20)+"px";
- document.body.appendChild(s);
+/* Video */
+document.getElementById('videoFile').onchange=function(e){
+ let file=e.target.files[0];
+ if(!file)return;
+ let v=document.getElementById('video');
+ v.src=URL.createObjectURL(file);
+ v.play().catch(()=>{});
+};
+
+document.getElementById('video').onended=function(){
+ next(6);
+};
+
+/* Letters */
+let letters=[
+ 'তোমার হাসিটা আমার খুব প্রিয়। ❤️',
+ 'তুমি আমার কাছে অনেক স্পেশাল। 💗',
+ 'তোমার সঙ্গে কাটানো মুহূর্তগুলো সুন্দর। 🌹',
+ 'সবসময় এভাবেই হাসিখুশি থেকো। 🥰',
+ 'তুমি সত্যিই অনেক সুন্দর একজন মানুষ। 💕'
+];
+let letterIndex=0;
+
+function openLetter(){
+ if(letterIndex<letters.length){
+  document.getElementById('letterText').innerText=letters[letterIndex];
+  letterIndex++;
+  document.getElementById('letterCount').innerText=
+  letterIndex+' / '+letters.length+' Letters Opened';
+ }else{
+  next(7);
+ }
+ if(letterIndex===letters.length){
+  document.getElementById('letterBtn').innerText='Finish ❤️';
+  document.getElementById('letterBtn').onclick=()=>next(7);
+ }
 }
+
+/* Music */
+document.getElementById('songFile').onchange=function(e){
+ let file=e.target.files[0];
+ if(!file)return;
+ let a=document.getElementById('audio');
+ a.src=URL.createObjectURL(file);
+ a.play().catch(()=>{});
+};
+
+document.getElementById('audio').onended=function(){
+ next(8);
+};
+
+/* Promises */
+let promises=[
+ 'I will always try to make you smile. ❤️',
+ 'I will always respect you. 💗',
+ 'I will always wish the best for you. 🌹',
+ 'You will always be special to me. 💕',
+ 'Keep smiling, always! 🥰'
+];
+let promiseIndex=0;
+
+function nextPromise(){
+ promiseIndex++;
+ if(promiseIndex>=promises.length){
+  next(10);
+ }else{
+  document.getElementById('promiseText').innerText=
+  promises[promiseIndex];
+ }
+}
+
+/* Gift */
+function openGift(){
+ document.getElementById('gift').innerText='💝';
+ document.getElementById('giftText').innerText=
+ 'A little gift from my heart! ❤️';
+ setTimeout(()=>next(11),3500);
+}
+
+/* Start */
+next(1);
 </script>
-
 </body>
 </html>
