@@ -1,47 +1,80 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="bn">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Tanha ❤️</title>
+<title>Tanha's Birthday ❤️</title>
 <style>
-body {
- background:linear-gradient(135deg,#ffd6e7,#fff0f5);
- color:#c04479;
- font-family:Georgia,serif;
- text-align:center;
- padding:35px 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d17;color:white;
+ font-family:Arial,sans-serif;
 }
-.card {
- background:#ffffffbb;
- padding:25px;
- border-radius:25px;
- margin-top:35px;
+header{text-align:center;padding:30px 10px}
+header h1{color:#ffacd0}
+header p{color:#e8b9d0}
+.card{
+ display:flex;align-items:center;gap:14px;
+ margin:12px;padding:12px;
+ background:#211927;border-radius:17px;
+ border:1px solid #59354e;
 }
-h1 {color:#df5791;font-size:38px}
-button {
- background:#e85b94;color:white;
- border:0;padding:15px 25px;
- border-radius:30px;font-size:17px;
+.thumb{
+ width:85px;height:85px;flex-shrink:0;
+ border-radius:14px;
+ background:linear-gradient(135deg,#ffb5d4,#9c6bba);
+ display:grid;place-items:center;
+ font-size:32px;
+ animation:glow 2s infinite alternate;
 }
-#gift {display:none}
+.card h3{color:#ffafd0;font-size:16px}
+.card p{font-size:13px;color:#ddd;line-height:1.5}
+@keyframes glow{
+ from{box-shadow:0 0 4px #ff8fc5}
+ to{box-shadow:0 0 18px #ff8fc5}
+}
+footer{text-align:center;padding:25px;color:#ffb4d4}
 </style>
 </head>
 <body>
-<h1>Happy Birthday Tanha! 🎂</h1>
-<p>A little surprise for you 🌸</p>
+
+<header>
+<h1>🎀 Happy Birthday Tanha 🎀</h1>
+<p>একটি বিশেষ পৃথিবী, শুধু তোমার জন্য ❤️</p>
+<p>Created with Love by Alvee</p>
+</header>
+
+<div id="pages"></div>
+
+<footer>Made with Love by Alvee ❤️</footer>
+
+<script>
+const pages=[
+["✨","Magical Intro","একটি জাদুকরী শুরুর অপেক্ষায়।"],
+["🎀","Welcome Tanha","তোমার জন্য সাজানো ভালোবাসার পৃথিবী।"],
+["🌳","Our Love Tree","LOVE লেখা হার্ট ঝরবে, প্রজাপতি উড়বে।"],
+["👀","Your Beautiful Eyes","তোমার চোখের বিশেষ ভিডিও।"],
+["📸","Sweet Memories","তোমার ৭–৮টি সুন্দর ছবি।"],
+["🎂","Birthday Cake","মোমবাতি ও কেকের মিষ্টি সারপ্রাইজ।"],
+["🎁","Surprise Gifts","তোমার জন্য বিশেষ উপহার।"],
+["💝","Six Secret Boxes","ছয়টি বাক্সে ছয়টি চমক।"],
+["🌸","Flower Garden","ফুল ফুটবে, প্রজাপতি উড়বে।"],
+["💌","Special Wishes","হৃদয় থেকে কিছু শুভকামনা।"],
+["❤️","My Final Letter","Alvee-এর পক্ষ থেকে বিশেষ চিঠি।"]
+];
+
+pages.forEach((p,i)=>{
+document.getElementById("pages").innerHTML+=`
 <div class="card">
-<h2>Dear Tanha ❤️</h2>
-<p>Someone made a little world just for you.</p>
-<button onclick="document.getElementById('gift').style.display='block'">
-Open Your Surprise 🎁
-</button>
-<div id="gift">
-<h2>🌷 Happy Birthday 🌷</h2>
-<p>May your life be filled with happiness.</p>
-<p>Keep smiling and stay blessed. ❤️</p>
-<h2>— Alvee 🦢</h2>
+<div class="thumb">${p[0]}</div>
+<div>
+<h3>${String(i+1).padStart(2,"0")}. ${p[1]}</h3>
+<p>${p[2]}</p>
 </div>
-</div>
+</div>`;
+});
+</script>
+
 </body>
 </html>
