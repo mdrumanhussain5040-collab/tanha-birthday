@@ -1,73 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Tanha Birthday Surprise</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,serif;color:#87435f}
-.page{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#fff7f5 48%,#f8dce8 100%)}
-.page.active{display:block;animation:fadeIn .8s ease both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.credit{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:italic 12px Georgia;color:#b66d8e;letter-spacing:1px;z-index:30}
-.glow{position:absolute;width:70vw;height:70vw;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:#ff8cba;filter:blur(75px);opacity:.2;pointer-events:none}
-#page1{text-align:center}.intro-note{position:absolute;top:12%;width:100%;font-style:italic;color:#ad718b;letter-spacing:2px}
-#heartTarget{position:absolute;top:25%;left:50%;transform:translateX(-50%);font-size:clamp(105px,27vw,170px);filter:drop-shadow(0 12px 18px #db5c9866);animation:heartBeat 1.8s infinite;transition:transform .4s}
-@keyframes heartBeat{0%,100%{transform:translateX(-50%) scale(1)}15%{transform:translateX(-50%) scale(1.09)}30%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.05)}}
-#arrowZone{position:absolute;left:5%;bottom:10%;width:90%;height:150px;touch-action:none}
-#arrow{position:absolute;left:5%;bottom:20px;font:64px/1 Arial;transform:rotate(-28deg);filter:drop-shadow(0 5px 5px #98516c);touch-action:none;user-select:none;cursor:grab;z-index:5}
-#arrow:active{cursor:grabbing}.bowHint{position:absolute;left:0;bottom:0;font-size:30px;opacity:.8}
-.instruction{position:absolute;bottom:5%;width:100%;font-size:12px;letter-spacing:2px;color:#ad718b}
-#impact{position:absolute;inset:0;display:none;pointer-events:none;z-index:10}
-.shard{position:absolute;left:50%;top:34%;font-size:35px;animation:burst 1.15s ease-out forwards}
-@keyframes burst{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.1) rotate(var(--r));opacity:0}}
-#page2{text-align:center}.welcome{position:absolute;top:25%;width:100%;padding:0 12px}.welcome h1{font-size:clamp(39px,10vw,66px);color:#d64f91;text-shadow:0 4px 15px #f6b6d2}.welcome h2{margin-top:18px;font-size:clamp(25px,7vw,42px);color:#9b61b3;font-style:italic}.welcome p{margin-top:20px;font-size:15px;color:#a56c83}
-.float{position:absolute;animation:float 5s ease-in-out infinite;pointer-events:none}@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}.flower{font-size:30px}.butterfly{font-size:32px}.sparkle{font-size:23px;color:#e6a3c5}
-#page3{background:radial-gradient(ellipse at 50% 46%,#fff 0,#fff7f4 55%,#f5d8e3 100%)}
-.treeTitle{position:absolute;top:5%;width:100%;text-align:center;font-size:clamp(26px,7vw,39px);font-style:italic;color:#cc6092;text-shadow:0 2px 12px #f4b9d0}
-.treeSub{position:absolute;top:12%;width:100%;text-align:center;font:11px Georgia;letter-spacing:2px;color:#b27c95}
-#treeSvg{position:absolute;width:100%;height:82%;left:0;bottom:0;overflow:visible}
-.trunkPath{stroke:#79505a;stroke-width:17;fill:none;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:drawTree 3s ease-out .6s forwards}
-.branchPath{stroke:#79505a;stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:230;stroke-dashoffset:230;animation:drawBranch 2.4s ease-out 2.7s forwards}
-@keyframes drawTree{to{stroke-dashoffset:0}}@keyframes drawBranch{to{stroke-dashoffset:0}}
-.leafHeart{transform-box:fill-box;transform-origin:center;opacity:0;animation:leafPop .7s ease-out forwards,leafSway 3.8s ease-in-out infinite alternate}
-@keyframes leafPop{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}@keyframes leafSway{to{translate:2px -3px}}
-.fallingHeart{position:absolute;z-index:9;pointer-events:none;animation:fallAway 5.8s linear forwards}
-@keyframes fallAway{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(80vh) rotate(480deg) scale(.65);opacity:0}}
-.flyby{position:absolute;z-index:12;font-size:28px;animation:butterflyFly 8s ease-in-out infinite}
-@keyframes butterflyFly{0%,100%{transform:translate(0,0) rotate(-12deg)}30%{transform:translate(35px,-28px) rotate(12deg)}65%{transform:translate(-28px,20px) rotate(-8deg)}}
-</style></head>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Georgia,serif}
+body{background:radial-gradient(ellipse at 50% 48%,#fff9f5 0%,#ffe9ed 58%,#fbd4e1 100%);color:#9d4267;touch-action:none}
+#scene{position:relative;width:100vw;height:100dvh;overflow:hidden}
+.glow{position:absolute;width:42vw;height:42vw;max-width:360px;max-height:360px;border-radius:50%;background:#ffb7d1;filter:blur(70px);opacity:.25;pointer-events:none}
+.g1{top:3%;left:-15%}.g2{bottom:-12%;right:-15%;background:#dcb8f7}
+#hint{position:absolute;top:5%;width:100%;text-align:center;font:16px Arial,sans-serif;letter-spacing:.4px;color:#b35a7d;padding:0 18px}
+#subhint{font:12px Arial,sans-serif;opacity:.75;margin-top:8px}
+#play{position:absolute;inset:0}
+.target{position:absolute;width:clamp(78px,19vw,130px);height:clamp(78px,19vw,130px);transform:translate(-50%,-50%);filter:drop-shadow(0 9px 13px #df7ca955);transition:opacity .25s}
+.target svg{width:100%;height:100%;overflow:visible}
+.target.hit{animation:heartPop .55s forwards}
+@keyframes heartPop{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(1.28) rotate(8deg)}100%{transform:translate(-50%,-50%) scale(.05);opacity:0}}
+#launcher{position:absolute;left:11%;bottom:20%;width:112px;height:90px;touch-action:none}
+#launcher svg{width:100%;height:100%;overflow:visible}
+#arrow{position:absolute;width:86px;height:22px;left:0;top:0;transform-origin:8px 11px;touch-action:none;cursor:grab;z-index:5}
+#arrow:active{cursor:grabbing}
+#arrow svg{width:100%;height:100%;overflow:visible}
+#aimline{position:absolute;inset:0;pointer-events:none}
+#burst{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;width:9px;height:9px;border-radius:50%;background:#ff80ad;animation:scatter .8s ease-out forwards}
+@keyframes scatter{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+#celebrate{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:linear-gradient(120deg,#f9a9c9,#e65f9d,#f8b6d0);color:white;z-index:8}
+#celebrate.show{display:flex;animation:fadeIn .9s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#celebrate h1{font-size:clamp(38px,11vw,72px);line-height:1.08;text-shadow:0 4px 0 #a83e70,0 10px 25px #8d245b66;margin:0;animation:titleIn 1.2s both}
+@keyframes titleIn{from{transform:scale(.65);opacity:0;letter-spacing:10px}to{transform:scale(1);opacity:1;letter-spacing:1px}}
+#treeStage{position:absolute;inset:0;display:none;z-index:9;background:radial-gradient(ellipse at 50% 42%,#fffaf5,#ffe8ed 75%,#f9d1e0)}
+#treeStage.show{display:block}
+#treeTitle{position:absolute;top:7%;width:100%;text-align:center;color:#bd527e;font-size:clamp(27px,7vw,43px);font-style:italic;text-shadow:0 2px 9px #fff}
+#tree{position:absolute;left:0;bottom:0;width:100%;height:82%}
+.trunk{fill:none;stroke:#80503d;stroke-width:8;stroke-linecap:round;stroke-dasharray:800;stroke-dashoffset:800;animation:grow 3.2s ease-out forwards}
+.branch{fill:none;stroke:#95614b;stroke-width:4;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:grow 2.2s ease-out 1s forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+.leaf{transform-box:fill-box;transform-origin:center;opacity:0;animation:leafIn .55s ease-out forwards}
+@keyframes leafIn{0%{opacity:0;transform:scale(.1) rotate(-30deg)}75%{opacity:1;transform:scale(1.18) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.butterfly{position:absolute;font-size:23px;animation:fly 8s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(35px,-25px) rotate(15deg)}100%{transform:translate(-25px,-50px) rotate(-8deg)}}
+#footer{position:absolute;bottom:3%;width:100%;text-align:center;font:12px Arial,sans-serif;color:#b76b89;z-index:11}
+#again{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);border:1px solid #e99bb9;background:#fff8fb;color:#b64e7c;border-radius:24px;padding:10px 22px;font-size:14px;z-index:12}
+</style>
+</head>
 <body>
-<section class="page active" id="page1"><div class="glow"></div><div class="intro-note">A LITTLE SURPRISE FOR YOU</div><div id="heartTarget">💗</div>
-<div id="arrowZone"><div class="bowHint">🏹</div><div id="arrow" role="button" aria-label="Drag arrow toward heart">➶</div></div>
-<div class="instruction">DRAG THE ARROW UP TO THE HEART</div><div id="impact"></div><div class="credit">Made with Love by Alvee ❤️</div></section>
-<section class="page" id="page2"><div class="glow"></div><div class="welcome"><h1>Welcome Tanha</h1><h2>Happy Birthday, Tanha!</h2><p>Today is your special day. Let the magic begin...</p></div><div class="credit">Made with Love by Alvee ❤️</div></section>
-<section class="page" id="page3"><div class="treeTitle">A Tree Full of Love</div><div class="treeSub">GROWING WITH A THOUSAND LITTLE WISHES</div>
-<svg id="treeSvg" viewBox="0 0 400 650" preserveAspectRatio="xMidYMax meet" aria-label="A tree with pink heart leaves">
-<defs><linearGradient id="wood" x1="0" x2="1"><stop stop-color="#563842"/><stop offset=".5" stop-color="#a36a70"/><stop offset="1" stop-color="#563842"/></linearGradient>
-<linearGradient id="pinkLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0e2"/><stop offset=".55" stop-color="#f477ad"/><stop offset="1" stop-color="#d83e86"/></linearGradient>
-<path id="heartShape" d="M0 8 C-20 -5 -14 -22 0 -13 C14 -22 20 -5 0 8Z"/></defs>
-<path class="trunkPath" stroke="url(#wood)" d="M200 650 C190 560 211 480 199 390 C190 320 205 260 200 215"/>
-<g stroke="url(#wood)" class="branchPath">
-<path d="M198 420 C150 365 112 325 65 280"/><path d="M202 405 C250 350 290 320 340 275"/>
-<path d="M198 345 C155 300 145 250 130 210"/><path d="M203 330 C245 285 255 235 270 195"/>
-<path d="M200 280 C175 240 180 200 178 165"/><path d="M205 280 C230 240 225 200 225 165"/>
-</g>
-<g id="leafLayer"></g></svg>
-<div class="flyby" style="left:5%;top:43%">🦋</div><div class="flyby" style="right:8%;top:53%;animation-delay:-3s">🦋</div><div class="flyby" style="left:23%;top:68%;animation-delay:-5s">🦋</div><div class="credit">Made with Love by Alvee ❤️</div></section>
+<div id="scene">
+<div class="glow g1"></div><div class="glow g2"></div>
+<div id="hint">Pull the arrow back, aim at a heart, then release!<div id="subhint">তীরটা টেনে ছেড়ে দাও 🏹</div></div>
+<div id="play">
+<div class="target" style="left:67%;top:31%" data-i="0"><svg viewBox="0 0 100 100"><path d="M50 88 C42 78 8 56 8 31 C8 5 40 0 50 24 C60 0 92 5 92 31 C92 56 58 78 50 88Z" fill="#ff78aa" stroke="#fff" stroke-width="3"/><path d="M24 28 Q27 13 40 18" fill="none" stroke="#ffd5e5" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="target" style="left:83%;top:55%" data-i="1"><svg viewBox="0 0 100 100"><path d="M50 88 C42 78 8 56 8 31 C8 5 40 0 50 24 C60 0 92 5 92 31 C92 56 58 78 50 88Z" fill="#ed5d9a" stroke="#fff" stroke-width="3"/><path d="M24 28 Q27 13 40 18" fill="none" stroke="#ffd5e5" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="target" style="left:58%;top:69%" data-i="2"><svg viewBox="0 0 100 100"><path d="M50 88 C42 78 8 56 8 31 C8 5 40 0 50 24 C60 0 92 5 92 31 C92 56 58 78 50 88Z" fill="#ff9dc0" stroke="#fff" stroke-width="3"/><path d="M24 28 Q27 13 40 18" fill="none" stroke="#ffd5e5" stroke-width="5" stroke-linecap="round"/></svg></div>
+<svg id="aimline"></svg><div id="burst"></div>
+<div id="launcher"><svg viewBox="0 0 112 90"><path d="M15 76 Q45 4 84 18 Q55 40 15 76Z" fill="#b77a58" opacity=".9"/><path d="M14 77 Q44 36 83 18" fill="none" stroke="#85543f" stroke-width="5" stroke-linecap="round"/><path d="M15 77 Q35 34 83 18" fill="none" stroke="#f2c4cf" stroke-width="2"/></svg></div>
+<div id="arrow"><svg viewBox="0 0 100 24"><path d="M8 12 H88" stroke="#8b5b4b" stroke-width="3" stroke-linecap="round"/><path d="M80 4 L96 12 L80 20 L84 12Z" fill="#c34f7c"/><path d="M8 12 L0 4 L5 12 L0 20Z" fill="#d88da8"/></svg></div>
+</div>
+<div id="celebrate"><h1>Happy<br>Birthday!</h1></div>
+<div id="treeStage"><div id="treeTitle">Happy Birthday, Tanha</div><div class="butterfly" style="left:18%;top:27%">🦋</div><div class="butterfly" style="right:17%;top:39%;animation-delay:-3s">🦋</div><svg id="tree" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet"><path class="trunk" d="M200 600 C198 510 203 430 200 345 C198 275 205 225 200 185"/><path class="branch" d="M200 385 C160 340 128 310 88 260 M200 350 C245 310 280 275 315 225 M200 300 C165 260 154 225 145 185 M201 275 C230 230 245 190 250 150 M200 430 C145 400 110 390 70 350 M200 420 C255 385 290 360 340 320"/></svg></div>
+<div id="footer">Made with Love by Alvee ❤️</div>
+</div>
 <script>
-const pages=[...document.querySelectorAll('.page')];function show(n){pages.forEach((p,i)=>p.classList.toggle('active',i===n))}
-const arrow=document.getElementById('arrow'),heart=document.getElementById('heartTarget'),impact=document.getElementById('impact');let dragging=false,origin=null,done=false;
-arrow.addEventListener('pointerdown',e=>{if(done)return;dragging=true;origin={x:e.clientX,y:e.clientY};arrow.setPointerCapture(e.pointerId);e.preventDefault()});
-arrow.addEventListener('pointermove',e=>{if(!dragging)return;let dx=e.clientX-origin.x,dy=e.clientY-origin.y;arrow.style.transform=`translate(${dx}px,${dy}px) rotate(-28deg)`});
-arrow.addEventListener('pointerup',e=>{if(!dragging||done)return;dragging=false;const h=heart.getBoundingClientRect();const hit=e.clientX>h.left-45&&e.clientX<h.right+45&&e.clientY>h.top-50&&e.clientY<h.bottom+50;
-if(hit){done=true;const a=arrow.getBoundingClientRect();arrow.style.transition='left .45s,top .45s,opacity .4s';arrow.style.position='fixed';arrow.style.left=(h.left+h.width*.56)+'px';arrow.style.top=(h.top+h.height*.55)+'px';arrow.style.opacity='0';heart.style.animation='none';heart.textContent='💥';heart.style.transform='translateX(-50%) scale(1.25)';impact.style.display='block';
-for(let i=0;i<16;i++){let s=document.createElement('span');s.className='shard';s.textContent=['💗','💕','✨','💖'][i%4];s.style.setProperty('--x',(Math.cos(i*Math.PI/8)*150)+'px');s.style.setProperty('--y',(Math.sin(i*Math.PI/8)*150)+'px');s.style.setProperty('--r',(i*50)+'deg');impact.appendChild(s)}
-setTimeout(()=>{heart.textContent='';show(1);setTimeout(()=>{show(2);startFalling()},6500)},1250)
-}else{arrow.style.transition='transform .45s ease';arrow.style.transform='rotate(-28deg)';setTimeout(()=>arrow.style.transition='',460)}
-});
-function decor(){let p=document.getElementById('page2');[['🌸','7%','22%'],['🌷','84%','25%'],['🦋','12%','65%'],['🦋','82%','68%'],['💗','25%','15%'],['💖','73%','17%'],['✨','18%','44%'],['✨','86%','48%'],['🌺','5%','83%'],['🌼','90%','84%']].forEach(([v,x,y],i)=>{let d=document.createElement('div');d.className='float';d.textContent=v;d.style.left=x;d.style.top=y;d.style.animationDelay=i*.3+'s';p.appendChild(d)})}decor();
-// Heart-shaped, densely filled canopy; fixed layout avoids random gaps.
-const ns='http://www.w3.org/2000/svg',layer=document.getElementById('leafLayer');let leafNodes=[];
-function insideHeart(x,y){let X=(x-200)/155,Y=(y-255)/145;return Math.pow(X*X+Y*Y-1,3)-X*X*Math.pow(Y,3)<=0}
-for(let y=105;y<420;y+=19){for(let x=48;x<353;x+=19){let px=x+((Math.floor(y/19)%2)*9);if(insideHeart(px,y)){let el=document.createElementNS(ns,'use');el.setAttribute('href','#heartShape');el.setAttribute('x',px);el.setAttribute('y',y);el.setAttribute('fill',Math.random()<.18?'#f7a6c5':'url(#pinkLeaf)');el.setAttribute('class','leafHeart');el.style.animationDelay=(Math.random()*.9)+'s,'+(Math.random()*2)+'s';el.setAttribute('transform',`rotate(${Math.random()*28-14} ${px} ${y}) scale(${.72+Math.random()*.3})`);layer.appendChild(el);leafNodes.push(el)}}}
-let fallingStarted=false;function startFalling(){if(fallingStarted)return;fallingStarted=true;leafNodes.forEach((el,i)=>{setTimeout(()=>{let pt=new DOMPoint(Number(el.getAttribute('x')),Number(el.getAttribute('y'))).matrixTransform(document.getElementById('treeSvg').getScreenCTM());let f=document.createElement('div');f.className='fallingHeart';f.textContent='💗';f.style.left=pt.x+'px';f.style.top=pt.y+'px';f.style.fontSize='18px';document.body.appendChild(f);el.style.opacity='.25';setTimeout(()=>f.remove(),6000)},i*65)})}
-</script></body></html>
+(()=>{
+const arrow=document.getElementById('arrow'), play=document.getElementById('play'), line=document.getElementById('aimline');
+const targets=[...document.querySelectorAll('.target')];let dragging=false,start={x:0,y:0},origin={x:0,y:0},shots=0,locked=false;
+function setArrow(x,y,angle=0){arrow.style.left=(x-8)+'px';arrow.style.top=(y-11)+'px';arrow.style.transform=`rotate(${angle}rad)`;}
+function initial(){const r=play.getBoundingClientRect();origin={x:r.width*.11+45,y:r.height*.80};setArrow(origin.x,origin.y,0);}
+function point(e){const r=play.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+initial();window.addEventListener('resize',initial);
+arrow.addEventListener('pointerdown',e=>{if(locked||shots>=3)return;dragging=true;arrow.setPointerCapture(e.pointerId);start=point(e);e.preventDefault();});
+arrow.addEventListener('pointermove',e=>{if(!dragging)return;const p=point(e);let dx=Math.max(-105,Math.min(30,p.x-start.x)),dy=Math.max(-95,Math.min(95,p.y-start.y));const x=origin.x+dx,y=origin.y+dy;let angle=Math.atan2(dy,dx);setArrow(x,y,angle);line.innerHTML=`<path d="M ${origin.x} ${origin.y} Q ${origin.x-35} ${origin.y-25} ${origin.x-70} ${origin.y-50}" stroke="#d88da8" stroke-dasharray="4 7" fill="none" opacity=".7"/>`;});
+arrow.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;line.innerHTML='';const p=point(e),dx=origin.x-p.x,dy=origin.y-p.y;const power=Math.min(1,Math.hypot(dx,dy)/115);if(power<.12){setArrow(origin.x,origin.y);return;}const angle=Math.atan2(dy,dx);shoot(angle,Math.max(.55,power));});
+function shoot(angle,power){if(locked)return;locked=true;const r=play.getBoundingClientRect();const sx=origin.x,sy=origin.y;const vx=Math.cos(angle),vy=Math.sin(angle);const distance=r.width*.92;const tx=sx+vx*distance,ty=sy+vy*distance;const duration=620+power*250;arrow.style.transition=`left ${duration}ms cubic-bezier(.2,.5,.4,1),top ${duration}ms cubic-bezier(.2,.5,.4,1),transform ${duration}ms linear`;setArrow(tx,ty,angle);setTimeout(()=>{let best=null,bestD=1e9;targets.filter(t=>!t.classList.contains('hit')).forEach(t=>{const cx=parseFloat(t.style.left)/100*r.width,cy=parseFloat(t.style.top)/100*r.height;const along=Math.max(0,Math.min(distance,(cx-sx)*vx+(cy-sy)*vy));const px=sx+along*vx,py=sy+along*vy;const d=Math.hypot(cx-px,cy-py);if(d<bestD){bestD=d;best=t;}});if(best&&bestD<72){best.classList.add('hit');burstAt(parseFloat(best.style.left)/100*r.width,parseFloat(best.style.top)/100*r.height);}arrow.style.transition='none';const remaining=targets.filter(t=>!t.classList.contains('hit')).length;if(remaining===0){setTimeout(showBirthday,700);}else{setTimeout(()=>{initial();locked=false;},350);}},duration);}
+function burstAt(x,y){const b=document.getElementById('burst');for(let i=0;i<22;i++){const d=document.createElement('i');d.className='particle';d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--x',(Math.random()*150-75)+'px');d.style.setProperty('--y',(Math.random()*150-75)+'px');d.style.background=['#ff77a8','#ffd0df','#d9a4ee','#fff'][i%4];b.appendChild(d);setTimeout(()=>d.remove(),900);}}
+function showBirthday(){document.getElementById('hint').style.display='none';document.getElementById('play').style.display='none';document.getElementById('celebrate').classList.add('show');setTimeout(()=>{document.getElementById('celebrate').classList.remove('show');document.getElementById('celebrate').style.display='none';growTree();},2600);}
+function growTree(){const stage=document.getElementById('treeStage');stage.classList.add('show');const svg=document.getElementById('tree');const ns='http://www.w3.org/2000/svg';let seed=17;function rand(){seed=(seed*9301+49297)%233280;return seed/233280;}
+const clusters=[{x:200,y:175,rx:112,ry:100},{x:115,y:260,rx:85,ry:78},{x:285,y:245,rx:90,ry:85},{x:200,y:300,rx:125,ry:82},{x:75,y:335,rx:55,ry:50},{x:325,y:330,rx:58,ry:52}];let n=0;
+clusters.forEach(c=>{for(let i=0;i<30;i++){let a=rand()*Math.PI*2,rr=Math.sqrt(rand()),x=c.x+Math.cos(a)*rr*c.rx,y=c.y+Math.sin(a)*rr*c.ry;let g=document.createElementNS(ns,'g');g.setAttribute('class','leaf');g.style.animationDelay=(1.4+rand()*2.5)+'s';g.setAttribute('transform',`translate(${x} ${y}) rotate(${rand()*50-25}) scale(${.22+rand()*.22})`);let p=document.createElementNS(ns,'path');p.setAttribute('d','M0 22 C-8 14 -27 2 -24 -11 C-21 -25 -4 -25 0 -11 C5 -25 22 -25 25 -11 C28 2 8 14 0 22Z');p.setAttribute('fill',['#ff80ad','#f35f9b','#ffa4c4','#e989b7','#ffbad2'][Math.floor(rand()*5)]);p.setAttribute('stroke','#fff0f5');p.setAttribute('stroke-width','1.5');g.appendChild(p);svg.appendChild(g);n++;}});
+}
+})();
+</script>
+</body></html>
