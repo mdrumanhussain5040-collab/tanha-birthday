@@ -1,98 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Tanha Birthday Surprise</title>
 <style>
-:root{--pink:#f45b9a;--deep:#c52e72;--cream:#fff1e9;--purple:#b98adf}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Georgia,serif}
-body{background:var(--cream);color:#7d3558}
-.page{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#fff 0,#fff5f0 48%,#f8d9d4 100%)}
-.page.active{display:block;animation:fade .9s ease both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.glow{position:absolute;width:55vw;height:55vw;max-width:420px;max-height:420px;border-radius:50%;background:#ff8cba;filter:blur(70px);opacity:.22;left:50%;top:43%;transform:translate(-50%,-50%);pointer-events:none}
-.credit{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:italic 12px Georgia;color:#b66d8e;letter-spacing:1px;z-index:20}
-h1,h2,p{margin:0}
-#page1{text-align:center}
-.intro-note{position:absolute;top:14%;width:100%;font:italic 14px Georgia;letter-spacing:1px;color:#a66a83}
-.big-heart{position:absolute;top:27%;left:50%;transform:translateX(-50%);font-size:clamp(90px,22vw,150px);line-height:1;filter:drop-shadow(0 12px 15px #d74c8666);animation:heartbeat 1.7s infinite}
-@keyframes heartbeat{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.08)}}
-.instruction{position:absolute;bottom:19%;width:100%;font:italic 12px Georgia;letter-spacing:2px;color:#a66a83}
-#bowArea{position:absolute;bottom:8%;left:8%;width:150px;height:130px;touch-action:none}
-#arrow{position:absolute;left:22px;top:55px;font:42px Arial;transform:rotate(-15deg);transform-origin:center;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 3px 3px #9c5270)}
-.cupid{position:absolute;left:0;top:42px;font-size:34px}
-#page2{text-align:center}
-.welcome-wrap{position:absolute;top:24%;width:100%;padding:0 16px}
-.welcome-wrap h1{font-size:clamp(38px,10vw,64px);color:#d94e8d;text-shadow:0 3px 14px #f8b5d1}
-.welcome-wrap h2{font-size:clamp(25px,7vw,42px);margin-top:18px;color:#9b5bb2;font-style:italic}
-.welcome-wrap p{margin-top:20px;font-size:15px;color:#a56c83}
-.decor{position:absolute;animation:float 5s ease-in-out infinite;pointer-events:none}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-22px) rotate(8deg)}}
-.flower{font-size:30px}.butterfly{font-size:32px;filter:drop-shadow(0 2px 5px #c98ab5)}
-.sparkle{color:#e7a9c9;font-size:22px}
-#page3{background:radial-gradient(ellipse at 50% 56%,#fff 0,#fff5f0 55%,#f6d5d2 100%)}
-.tree-title{position:absolute;top:7%;width:100%;text-align:center;color:#cf5b91;font-size:clamp(25px,7vw,38px);font-style:italic;text-shadow:0 2px 10px #f2b2cc}
-.tree-sub{position:absolute;top:14%;width:100%;text-align:center;font-size:12px;color:#b17a91;letter-spacing:1px}
-#treeScene{position:absolute;inset:0;overflow:hidden}
-#trunk{position:absolute;bottom:-5%;left:50%;width:22px;height:0;transform:translateX(-50%);background:linear-gradient(90deg,#542c37,#94505a,#542c37);border-radius:50% 50% 0 0;animation:growTrunk 3s ease-out 1s forwards;box-shadow:0 0 12px #9a596055}
-@keyframes growTrunk{to{height:48%}}
-.branch{position:absolute;bottom:31%;left:50%;width:0;height:8px;background:#75404b;border-radius:100%;transform-origin:left center;z-index:1;animation:branchGrow 2.1s ease-out 2.8s forwards}
-.b1{transform:rotate(-145deg)}.b2{transform:rotate(-35deg)}.b3{transform:rotate(-115deg);bottom:40%}.b4{transform:rotate(-65deg);bottom:40%}
-@keyframes branchGrow{to{width:31vw}}
-#canopy{position:absolute;left:50%;top:20%;width:min(88vw,540px);height:46%;transform:translateX(-50%) scale(.12);transform-origin:50% 75%;opacity:0;animation:canopyGrow 3.2s cubic-bezier(.2,.8,.2,1) 3.8s forwards}
-@keyframes canopyGrow{to{transform:translateX(-50%) scale(1);opacity:1}}
-.leaf{position:absolute;width:clamp(13px,3.7vw,22px);height:clamp(13px,3.7vw,22px);background:linear-gradient(145deg,#ffb8d4,#f05c9c 58%,#ce347c);border-radius:3px 3px 3px 0;transform:rotate(-45deg);box-shadow:0 2px 5px #b93c7455;animation:leafPulse 3s ease-in-out infinite alternate}
-.leaf:before,.leaf:after{content:"";position:absolute;width:100%;height:100%;background:inherit;border-radius:50%}
-.leaf:before{top:-50%;left:0}.leaf:after{left:50%;top:0}
-.leaf.gold{background:linear-gradient(145deg,#ffe2b4,#f5a7a7 65%,#df709b)}
-@keyframes leafPulse{from{filter:brightness(.96)}to{filter:brightness(1.14)}}
-.falling{position:absolute;z-index:5;animation:fall 6s linear forwards}
-@keyframes fall{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(85vh) rotate(560deg) scale(.65);opacity:0}}
-.tree-butterfly{position:absolute;font-size:27px;z-index:8;animation:fly 9s ease-in-out infinite}
-@keyframes fly{0%,100%{transform:translate(0,0) rotate(-10deg)}25%{transform:translate(35px,-30px) rotate(15deg)}55%{transform:translate(-25px,15px) rotate(-15deg)}80%{transform:translate(25px,-20px) rotate(10deg)}}
-.ground{position:absolute;bottom:-7%;left:-10%;width:120%;height:15%;border-radius:50%;background:radial-gradient(ellipse,#e9b8c6aa,#f6d8d3 65%,transparent 70%)}
-@media(max-height:650px){.welcome-wrap{top:19%}.tree-title{top:4%}.tree-sub{top:12%}#canopy{top:18%;height:44%}}
-</style>
-</head>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,serif;color:#87435f}
+.page{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#fff7f5 48%,#f8dce8 100%)}
+.page.active{display:block;animation:fadeIn .8s ease both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.credit{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:italic 12px Georgia;color:#b66d8e;letter-spacing:1px;z-index:30}
+.glow{position:absolute;width:70vw;height:70vw;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:#ff8cba;filter:blur(75px);opacity:.2;pointer-events:none}
+#page1{text-align:center}.intro-note{position:absolute;top:12%;width:100%;font-style:italic;color:#ad718b;letter-spacing:2px}
+#heartTarget{position:absolute;top:25%;left:50%;transform:translateX(-50%);font-size:clamp(105px,27vw,170px);filter:drop-shadow(0 12px 18px #db5c9866);animation:heartBeat 1.8s infinite;transition:transform .4s}
+@keyframes heartBeat{0%,100%{transform:translateX(-50%) scale(1)}15%{transform:translateX(-50%) scale(1.09)}30%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.05)}}
+#arrowZone{position:absolute;left:5%;bottom:10%;width:90%;height:150px;touch-action:none}
+#arrow{position:absolute;left:5%;bottom:20px;font:64px/1 Arial;transform:rotate(-28deg);filter:drop-shadow(0 5px 5px #98516c);touch-action:none;user-select:none;cursor:grab;z-index:5}
+#arrow:active{cursor:grabbing}.bowHint{position:absolute;left:0;bottom:0;font-size:30px;opacity:.8}
+.instruction{position:absolute;bottom:5%;width:100%;font-size:12px;letter-spacing:2px;color:#ad718b}
+#impact{position:absolute;inset:0;display:none;pointer-events:none;z-index:10}
+.shard{position:absolute;left:50%;top:34%;font-size:35px;animation:burst 1.15s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.1) rotate(var(--r));opacity:0}}
+#page2{text-align:center}.welcome{position:absolute;top:25%;width:100%;padding:0 12px}.welcome h1{font-size:clamp(39px,10vw,66px);color:#d64f91;text-shadow:0 4px 15px #f6b6d2}.welcome h2{margin-top:18px;font-size:clamp(25px,7vw,42px);color:#9b61b3;font-style:italic}.welcome p{margin-top:20px;font-size:15px;color:#a56c83}
+.float{position:absolute;animation:float 5s ease-in-out infinite;pointer-events:none}@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}.flower{font-size:30px}.butterfly{font-size:32px}.sparkle{font-size:23px;color:#e6a3c5}
+#page3{background:radial-gradient(ellipse at 50% 46%,#fff 0,#fff7f4 55%,#f5d8e3 100%)}
+.treeTitle{position:absolute;top:5%;width:100%;text-align:center;font-size:clamp(26px,7vw,39px);font-style:italic;color:#cc6092;text-shadow:0 2px 12px #f4b9d0}
+.treeSub{position:absolute;top:12%;width:100%;text-align:center;font:11px Georgia;letter-spacing:2px;color:#b27c95}
+#treeSvg{position:absolute;width:100%;height:82%;left:0;bottom:0;overflow:visible}
+.trunkPath{stroke:#79505a;stroke-width:17;fill:none;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:drawTree 3s ease-out .6s forwards}
+.branchPath{stroke:#79505a;stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:230;stroke-dashoffset:230;animation:drawBranch 2.4s ease-out 2.7s forwards}
+@keyframes drawTree{to{stroke-dashoffset:0}}@keyframes drawBranch{to{stroke-dashoffset:0}}
+.leafHeart{transform-box:fill-box;transform-origin:center;opacity:0;animation:leafPop .7s ease-out forwards,leafSway 3.8s ease-in-out infinite alternate}
+@keyframes leafPop{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}@keyframes leafSway{to{translate:2px -3px}}
+.fallingHeart{position:absolute;z-index:9;pointer-events:none;animation:fallAway 5.8s linear forwards}
+@keyframes fallAway{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(80vh) rotate(480deg) scale(.65);opacity:0}}
+.flyby{position:absolute;z-index:12;font-size:28px;animation:butterflyFly 8s ease-in-out infinite}
+@keyframes butterflyFly{0%,100%{transform:translate(0,0) rotate(-12deg)}30%{transform:translate(35px,-28px) rotate(12deg)}65%{transform:translate(-28px,20px) rotate(-8deg)}}
+</style></head>
 <body>
-<section class="page active" id="page1">
- <div class="glow"></div><div class="intro-note">a little something, for you</div>
- <div class="big-heart" id="targetHeart">💗</div>
- <div id="bowArea"><div class="cupid">🏹</div><div id="arrow">➶</div></div>
- <div class="instruction">PULL THE ARROW & RELEASE</div>
- <div class="credit">Made with Love by Alvee ❤️</div>
-</section>
-<section class="page" id="page2">
- <div class="glow"></div>
- <div class="welcome-wrap"><h1>Welcome Tanha</h1><h2>Happy Birthday, Tanha!</h2><p>Today is your special day. Let the magic begin...</p></div>
- <div class="credit">Made with Love by Alvee ❤️</div>
-</section>
-<section class="page" id="page3">
- <div class="tree-title">A Tree Full of Love</div><div class="tree-sub">EVERY HEART IS A LITTLE WISH FOR YOU</div>
- <div id="treeScene"><div id="trunk"></div>
-  <div class="branch b1"></div><div class="branch b2"></div><div class="branch b3"></div><div class="branch b4"></div>
-  <div id="canopy"></div><div class="ground"></div>
-  <div class="tree-butterfly" style="left:10%;top:38%">🦋</div><div class="tree-butterfly" style="right:9%;top:48%;animation-delay:-3s">🦋</div><div class="tree-butterfly" style;="left:18%;top:62%;animation-delay:-5s">🦋</div>
- </div><div class="credit">Made with Love by Alvee ❤️</div>
-</section>
+<section class="page active" id="page1"><div class="glow"></div><div class="intro-note">A LITTLE SURPRISE FOR YOU</div><div id="heartTarget">💗</div>
+<div id="arrowZone"><div class="bowHint">🏹</div><div id="arrow" role="button" aria-label="Drag arrow toward heart">➶</div></div>
+<div class="instruction">DRAG THE ARROW UP TO THE HEART</div><div id="impact"></div><div class="credit">Made with Love by Alvee ❤️</div></section>
+<section class="page" id="page2"><div class="glow"></div><div class="welcome"><h1>Welcome Tanha</h1><h2>Happy Birthday, Tanha!</h2><p>Today is your special day. Let the magic begin...</p></div><div class="credit">Made with Love by Alvee ❤️</div></section>
+<section class="page" id="page3"><div class="treeTitle">A Tree Full of Love</div><div class="treeSub">GROWING WITH A THOUSAND LITTLE WISHES</div>
+<svg id="treeSvg" viewBox="0 0 400 650" preserveAspectRatio="xMidYMax meet" aria-label="A tree with pink heart leaves">
+<defs><linearGradient id="wood" x1="0" x2="1"><stop stop-color="#563842"/><stop offset=".5" stop-color="#a36a70"/><stop offset="1" stop-color="#563842"/></linearGradient>
+<linearGradient id="pinkLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0e2"/><stop offset=".55" stop-color="#f477ad"/><stop offset="1" stop-color="#d83e86"/></linearGradient>
+<path id="heartShape" d="M0 8 C-20 -5 -14 -22 0 -13 C14 -22 20 -5 0 8Z"/></defs>
+<path class="trunkPath" stroke="url(#wood)" d="M200 650 C190 560 211 480 199 390 C190 320 205 260 200 215"/>
+<g stroke="url(#wood)" class="branchPath">
+<path d="M198 420 C150 365 112 325 65 280"/><path d="M202 405 C250 350 290 320 340 275"/>
+<path d="M198 345 C155 300 145 250 130 210"/><path d="M203 330 C245 285 255 235 270 195"/>
+<path d="M200 280 C175 240 180 200 178 165"/><path d="M205 280 C230 240 225 200 225 165"/>
+</g>
+<g id="leafLayer"></g></svg>
+<div class="flyby" style="left:5%;top:43%">🦋</div><div class="flyby" style="right:8%;top:53%;animation-delay:-3s">🦋</div><div class="flyby" style="left:23%;top:68%;animation-delay:-5s">🦋</div><div class="credit">Made with Love by Alvee ❤️</div></section>
 <script>
-const pages=[...document.querySelectorAll('.page')];
-function showPage(n){pages.forEach((p,i)=>p.classList.toggle('active',i===n));}
-const arrow=document.getElementById('arrow'),heart=document.getElementById('targetHeart'),area=document.getElementById('bowArea');
-let dragging=false,startX=0,startY=0,dx=0,dy=0,done=false;
-arrow.addEventListener('pointerdown',e=>{if(done)return;dragging=true;startX=e.clientX;startY=e.clientY;arrow.setPointerCapture(e.pointerId);arrow.style.cursor='grabbing'});
-arrow.addEventListener('pointermove',e=>{if(!dragging)return;dx=Math.max(-95,Math.min(95,e.clientX-startX));dy=Math.max(-90,Math.min(90,e.clientY-startY));arrow.style.transform=`translate(${dx}px,${dy}px) rotate(-15deg)`});
-function release(){if(!dragging||done)return;dragging=false;arrow.style.cursor='grab';const r=heart.getBoundingClientRect(),a=arrow.getBoundingClientRect();const aim=(dx>45&&dy< -5)||(a.left>r.left-80&&a.left<r.right+60&&a.top<r.bottom);if(aim){done=true;arrow.style.transition='transform .65s ease,opacity .5s';arrow.style.transform='translate(48vw,-35vh) rotate(25deg)';setTimeout(()=>{heart.textContent='💔';heart.style.animation='none';heart.style.transform='translateX(-50%) scale(1.25)';setTimeout(()=>{heart.textContent='💖';showPage(1);setTimeout(()=>{showPage(2);startLeaves()},5000)},900)},650)}else{arrow.style.transition='transform .5s ease';arrow.style.transform='translate(0,0) rotate(-15deg)';setTimeout(()=>arrow.style.transition='',520)}}
-arrow.addEventListener('pointerup',release);arrow.addEventListener('pointercancel',release);
-function addDecor(){const p=document.getElementById('page2');const items=[['🌸','8%','22%'],['🌷','82%','24%'],['🦋','12%','65%'],['🦋','80%','68%'],['💗','25%','15%'],['💖','72%','16%'],['✨','17%','43%'],['✨','84%','48%'],['🌺','6%','82%'],['🌼','88%','84%']];items.forEach(([s,l,t],i)=>{let d=document.createElement('div');d.className='decor '+(s==='🦋'?'butterfly':s==='✨'?'sparkle':'flower');d.textContent=s;d.style.left=l;d.style.top=t;d.style.animationDelay=(i*.37)+'s';p.appendChild(d)})}
-addDecor();
-const canopy=document.getElementById('canopy');
-function buildLeaves(){if(canopy.childElementCount)return;const pts=[];for(let i=0;i<230;i++){let x=Math.random()*100,y=Math.random()*100;let nx=(x-50)/50,ny=(y-48)/52;if((nx*nx+ny*ny*1.05)<.91 && y<92)pts.push([x,y])}
-pts.forEach(([x,y],i)=>{let el=document.createElement('i');el.className='leaf'+(Math.random()<.13?' gold':'');el.style.left=x+'%';el.style.top=y+'%';el.style.animationDelay=(Math.random()*3)+'s';el.style.transform=`rotate(-45deg) scale(${.75+Math.random()*.6})`;canopy.appendChild(el)})}
-buildLeaves();
-let leafTimer;
-function startLeaves(){if(leafTimer)return;leafTimer=setTimeout(()=>{const leaves=[...canopy.children];leaves.forEach((leaf,i)=>{setTimeout(()=>{const r=leaf.getBoundingClientRect(),scene=document.getElementById('treeScene').getBoundingClientRect();const falling=document.createElement('div');falling.className='falling';falling.textContent='💗';falling.style.left=(r.left-scene.left)+'px';falling.style.top=(r.top-scene.top)+'px';falling.style.fontSize=(13+Math.random()*13)+'px';document.getElementById('treeScene').appendChild(falling);leaf.style.opacity='.25';setTimeout(()=>falling.remove(),6200)},i*55)})},8500)}
-</script>
-</body></html>
+const pages=[...document.querySelectorAll('.page')];function show(n){pages.forEach((p,i)=>p.classList.toggle('active',i===n))}
+const arrow=document.getElementById('arrow'),heart=document.getElementById('heartTarget'),impact=document.getElementById('impact');let dragging=false,origin=null,done=false;
+arrow.addEventListener('pointerdown',e=>{if(done)return;dragging=true;origin={x:e.clientX,y:e.clientY};arrow.setPointerCapture(e.pointerId);e.preventDefault()});
+arrow.addEventListener('pointermove',e=>{if(!dragging)return;let dx=e.clientX-origin.x,dy=e.clientY-origin.y;arrow.style.transform=`translate(${dx}px,${dy}px) rotate(-28deg)`});
+arrow.addEventListener('pointerup',e=>{if(!dragging||done)return;dragging=false;const h=heart.getBoundingClientRect();const hit=e.clientX>h.left-45&&e.clientX<h.right+45&&e.clientY>h.top-50&&e.clientY<h.bottom+50;
+if(hit){done=true;const a=arrow.getBoundingClientRect();arrow.style.transition='left .45s,top .45s,opacity .4s';arrow.style.position='fixed';arrow.style.left=(h.left+h.width*.56)+'px';arrow.style.top=(h.top+h.height*.55)+'px';arrow.style.opacity='0';heart.style.animation='none';heart.textContent='💥';heart.style.transform='translateX(-50%) scale(1.25)';impact.style.display='block';
+for(let i=0;i<16;i++){let s=document.createElement('span');s.className='shard';s.textContent=['💗','💕','✨','💖'][i%4];s.style.setProperty('--x',(Math.cos(i*Math.PI/8)*150)+'px');s.style.setProperty('--y',(Math.sin(i*Math.PI/8)*150)+'px');s.style.setProperty('--r',(i*50)+'deg');impact.appendChild(s)}
+setTimeout(()=>{heart.textContent='';show(1);setTimeout(()=>{show(2);startFalling()},6500)},1250)
+}else{arrow.style.transition='transform .45s ease';arrow.style.transform='rotate(-28deg)';setTimeout(()=>arrow.style.transition='',460)}
+});
+function decor(){let p=document.getElementById('page2');[['🌸','7%','22%'],['🌷','84%','25%'],['🦋','12%','65%'],['🦋','82%','68%'],['💗','25%','15%'],['💖','73%','17%'],['✨','18%','44%'],['✨','86%','48%'],['🌺','5%','83%'],['🌼','90%','84%']].forEach(([v,x,y],i)=>{let d=document.createElement('div');d.className='float';d.textContent=v;d.style.left=x;d.style.top=y;d.style.animationDelay=i*.3+'s';p.appendChild(d)})}decor();
+// Heart-shaped, densely filled canopy; fixed layout avoids random gaps.
+const ns='http://www.w3.org/2000/svg',layer=document.getElementById('leafLayer');let leafNodes=[];
+function insideHeart(x,y){let X=(x-200)/155,Y=(y-255)/145;return Math.pow(X*X+Y*Y-1,3)-X*X*Math.pow(Y,3)<=0}
+for(let y=105;y<420;y+=19){for(let x=48;x<353;x+=19){let px=x+((Math.floor(y/19)%2)*9);if(insideHeart(px,y)){let el=document.createElementNS(ns,'use');el.setAttribute('href','#heartShape');el.setAttribute('x',px);el.setAttribute('y',y);el.setAttribute('fill',Math.random()<.18?'#f7a6c5':'url(#pinkLeaf)');el.setAttribute('class','leafHeart');el.style.animationDelay=(Math.random()*.9)+'s,'+(Math.random()*2)+'s';el.setAttribute('transform',`rotate(${Math.random()*28-14} ${px} ${y}) scale(${.72+Math.random()*.3})`);layer.appendChild(el);leafNodes.push(el)}}}
+let fallingStarted=false;function startFalling(){if(fallingStarted)return;fallingStarted=true;leafNodes.forEach((el,i)=>{setTimeout(()=>{let pt=new DOMPoint(Number(el.getAttribute('x')),Number(el.getAttribute('y'))).matrixTransform(document.getElementById('treeSvg').getScreenCTM());let f=document.createElement('div');f.className='fallingHeart';f.textContent='💗';f.style.left=pt.x+'px';f.style.top=pt.y+'px';f.style.fontSize='18px';document.body.appendChild(f);el.style.opacity='.25';setTimeout(()=>f.remove(),6000)},i*65)})}
+</script></body></html>
