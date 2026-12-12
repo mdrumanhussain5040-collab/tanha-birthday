@@ -1,80 +1,130 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tanha's Birthday ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanha 💗</title>
 <style>
 *{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:Georgia,serif}
 body{
- margin:0;background:#100d17;color:white;
- font-family:Arial,sans-serif;
+ min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ color:#a92d69;
+ background:
+ radial-gradient(circle at 12% 15%,#fff 0 2px,transparent 3px),
+ radial-gradient(circle at 85% 22%,#fff9 0 3px,transparent 4px),
+ radial-gradient(circle at 25% 80%,#fff9 0 2px,transparent 3px),
+ linear-gradient(135deg,#ffe4ef,#ffb9d6 48%,#e9c9ff);
+ background-size:75px 75px,110px 110px,90px 90px,cover;
 }
-header{text-align:center;padding:30px 10px}
-header h1{color:#ffacd0}
-header p{color:#e8b9d0}
 .card{
- display:flex;align-items:center;gap:14px;
- margin:12px;padding:12px;
- background:#211927;border-radius:17px;
- border:1px solid #59354e;
+ width:min(92vw,430px);min-height:570px;max-height:92vh;overflow:auto;
+ position:relative;text-align:center;padding:32px 18px 28px;
+ border:2px solid #fff;border-radius:32px;
+ background:linear-gradient(145deg,#fffaf0eF,#ffeaf4eF);
+ box-shadow:0 15px 50px #c94b8940;
 }
-.thumb{
- width:85px;height:85px;flex-shrink:0;
- border-radius:14px;
- background:linear-gradient(135deg,#ffb5d4,#9c6bba);
- display:grid;place-items:center;
- font-size:32px;
- animation:glow 2s infinite alternate;
+h1{font-size:29px;margin:18px 0 10px;color:#d33e83}
+.sub{font-size:16px;line-height:1.7}
+.heart{
+ position:relative;width:94px;height:94px;margin:105px auto 90px;
+ background:#ff4f98;transform:rotate(-45deg);
+ box-shadow:0 0 24px #ff69a7,0 0 55px #ff9bc5;
+ animation:beat 1.05s infinite;
 }
-.card h3{color:#ffafd0;font-size:16px}
-.card p{font-size:13px;color:#ddd;line-height:1.5}
-@keyframes glow{
- from{box-shadow:0 0 4px #ff8fc5}
- to{box-shadow:0 0 18px #ff8fc5}
+.heart:before,.heart:after{
+ content:"";position:absolute;width:94px;height:94px;border-radius:50%;background:#ff4f98;
 }
-footer{text-align:center;padding:25px;color:#ffb4d4}
+.heart:before{top:-47px;left:0}
+.heart:after{left:47px;top:0}
+.heart span{position:absolute;z-index:2;top:22px;left:33px;transform:rotate(45deg);font-size:24px}
+@keyframes beat{50%{transform:rotate(-45deg) scale(1.14)}}
+.decor{position:absolute;pointer-events:none;animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -13px;rotate:10deg}}
+.d1{top:17px;left:17px;font-size:31px}.d2{top:75px;right:18px;font-size:29px}
+.d3{bottom:85px;left:18px;font-size:29px}.d4{bottom:24px;right:20px;font-size:31px}
+.d5{top:245px;left:12px;font-size:22px}.d6{top:315px;right:13px;font-size:23px}
+#arrow{
+ position:fixed;left:14px;bottom:18px;width:86px;height:86px;z-index:10;
+ touch-action:none;cursor:grab;filter:drop-shadow(0 4px 8px #e84b91);
+}
+#message{display:none;font-size:25px;font-weight:bold;margin:12px 0;animation:pop .7s}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+#hint{font-size:15px}
+button{
+ display:none;margin:20px auto 0;padding:13px 35px;border:0;border-radius:30px;
+ background:#ed4f96;color:white;font-size:18px;box-shadow:0 5px 15px #e83e8c55;
+}
 </style>
 </head>
 <body>
+<main class="card" id="card">
+ <span class="decor d1">🌸</span><span class="decor d2">🦋</span>
+ <span class="decor d3">🌷</span><span class="decor d4">💗</span>
+ <span class="decor d5">✨</span><span class="decor d6">💕</span>
+ <h1>Hey Tanha! 💕</h1>
+ <p class="sub">তোমার জন্য একটা ছোট্ট জাদু আছে...</p>
+ <div class="heart" id="heart"><span>✨</span></div>
+ <div id="message">Happy Birthday Tanha! 🎂💗</div>
+ <p id="hint">নিচের গোলাপি তীরটা টেনে ছেড়ে দাও 💘</p>
+ <button id="next" type="button">Next ❤️</button>
+</main>
 
-<header>
-<h1>🎀 Happy Birthday Tanha 🎀</h1>
-<p>একটি বিশেষ পৃথিবী, শুধু তোমার জন্য ❤️</p>
-<p>Created with Love by Alvee</p>
-</header>
-
-<div id="pages"></div>
-
-<footer>Made with Love by Alvee ❤️</footer>
+<svg id="arrow" viewBox="0 0 100 100" aria-label="Pink arrow">
+ <path d="M12 88 L75 25" stroke="#ff4b96" stroke-width="9" stroke-linecap="round"/>
+ <path d="M48 25 L75 25 L75 52" fill="none" stroke="#ff4b96" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M75 25 L92 8 L92 42 Z" fill="#ff4b96"/>
+ <path d="M12 88 L30 81 L19 70 Z" fill="#ffb1d0"/>
+</svg>
 
 <script>
-const pages=[
-["✨","Magical Intro","একটি জাদুকরী শুরুর অপেক্ষায়।"],
-["🎀","Welcome Tanha","তোমার জন্য সাজানো ভালোবাসার পৃথিবী।"],
-["🌳","Our Love Tree","LOVE লেখা হার্ট ঝরবে, প্রজাপতি উড়বে।"],
-["👀","Your Beautiful Eyes","তোমার চোখের বিশেষ ভিডিও।"],
-["📸","Sweet Memories","তোমার ৭–৮টি সুন্দর ছবি।"],
-["🎂","Birthday Cake","মোমবাতি ও কেকের মিষ্টি সারপ্রাইজ।"],
-["🎁","Surprise Gifts","তোমার জন্য বিশেষ উপহার।"],
-["💝","Six Secret Boxes","ছয়টি বাক্সে ছয়টি চমক।"],
-["🌸","Flower Garden","ফুল ফুটবে, প্রজাপতি উড়বে।"],
-["💌","Special Wishes","হৃদয় থেকে কিছু শুভকামনা।"],
-["❤️","My Final Letter","Alvee-এর পক্ষ থেকে বিশেষ চিঠি।"]
-];
+const arrow=document.getElementById("arrow");
+const heart=document.getElementById("heart");
+const next=document.getElementById("next");
+let dragging=false,used=false,offsetX=0,offsetY=0;
 
-pages.forEach((p,i)=>{
-document.getElementById("pages").innerHTML+=`
-<div class="card">
-<div class="thumb">${p[0]}</div>
-<div>
-<h3>${String(i+1).padStart(2,"0")}. ${p[1]}</h3>
-<p>${p[2]}</p>
-</div>
-</div>`;
+arrow.addEventListener("pointerdown",e=>{
+ if(used)return;
+ dragging=true;
+ arrow.setPointerCapture(e.pointerId);
+ const r=arrow.getBoundingClientRect();
+ offsetX=e.clientX-r.left; offsetY=e.clientY-r.top;
+});
+arrow.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ arrow.style.left=(e.clientX-offsetX)+"px";
+ arrow.style.top=(e.clientY-offsetY)+"px";
+ arrow.style.right="auto";arrow.style.bottom="auto";
+});
+arrow.addEventListener("pointerup",()=>{
+ if(!dragging)return;
+ dragging=false;used=true;
+ const h=heart.getBoundingClientRect();
+ const targetX=h.left+h.width/2-43;
+ const targetY=h.top+h.height/2-43;
+ arrow.style.transition="left .75s ease-in, top .75s ease-in";
+ arrow.style.left=targetX+"px";arrow.style.top=targetY+"px";
+ setTimeout(()=>{
+  arrow.style.display="none";
+  heart.style.animation="none";
+  heart.style.transform="rotate(-45deg) scale(1.42)";
+  document.getElementById("message").style.display="block";
+  document.getElementById("hint").style.display="none";
+  next.style.display="block";
+ },800);
+});
+next.addEventListener("click",()=>{
+ document.getElementById("card").innerHTML=`
+  <span class="decor d1">🌸</span><span class="decor d2">🦋</span>
+  <span class="decor d3">🌷</span><span class="decor d4">💗</span>
+  <h1>Welcome Tanha! 💖</h1>
+  <p class="sub">আজকের দিনটা শুধু তোমার জন্য।</p>
+  <div style="font-size:68px;margin:55px 0">🎂🌷🦋</div>
+  <p class="sub">তোমার বিশেষ দিনটা হোক আনন্দ, হাসি আর ভালোবাসায় ভরা।</p>
+  <p style="font-size:18px">Made with Love by Alvee ❤️</p>
+ `;
+ next.style.display="none";
 });
 </script>
-
 </body>
 </html>
