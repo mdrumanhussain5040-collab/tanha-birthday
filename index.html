@@ -1,38 +1,148 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tanha Surprise</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanha 💗</title>
+
 <style>
+*{box-sizing:border-box}
 body{
- background:#ffd6eb;
+ margin:0;
+ height:100vh;
+ overflow:hidden;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#ffd6e9,#f7a9d1,#dcb8ff);
+ display:flex;
+ justify-content:center;
+ align-items:center;
  text-align:center;
- padding-top:100px;
- font-family:Arial;
+ color:#fff;
 }
-h1{color:#ed4b9b}
-#heart{font-size:100px}
-button{
- font-size:50px;
+.card{
+ position:relative;
+ z-index:2;
+ width:90%;
+ max-width:420px;
+ padding:35px 15px;
+}
+h1{
+ color:#fff;
+ font-size:30px;
+ text-shadow:0 3px 12px #e75b9f;
+}
+.sub{color:#fff;font-size:15px}
+#heart{
+ font-size:125px;
+ display:block;
+ margin:25px auto;
+ filter:drop-shadow(0 8px 15px #e65b9d);
+ animation:beat 1s infinite;
+}
+@keyframes beat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.17)}
+}
+#arrow{
+ font-size:55px;
  border:0;
- background:none;
+ background:#ffffff55;
+ border-radius:50%;
+ width:85px;
+ height:85px;
+ cursor:pointer;
+ box-shadow:0 5px 20px #e65b9d66;
 }
+#arrow:active{transform:scale(.85)}
+.float{
+ position:absolute;
+ bottom:-40px;
+ animation:rise linear infinite;
+ opacity:.7;
+ pointer-events:none;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+#shot{
+ position:absolute;
+ font-size:45px;
+ z-index:5;
+ display:none;
+}
+.pop{
+ animation:pop .5s forwards!important;
+}
+@keyframes pop{
+ 0%{transform:scale(1)}
+ 50%{transform:scale(1.6);opacity:.8}
+ 100%{transform:scale(0);opacity:0}
+}
+#next{
+ display:none;
+}
+#next h1{font-size:35px}
 </style>
 </head>
+
 <body>
-<h1>Hey Tanha! 💗</h1>
-<div id="heart">💗</div>
-<p>Hit the heart!</p>
-<button onclick="hit()">🏹</button>
+
+<div class="card" id="first">
+ <h1>Hey Tanha! 💗</h1>
+ <p class="sub">I made a little surprise for you...</p>
+
+ <div id="heart">💗</div>
+
+ <p class="sub">Tap the arrow to begin ✨</p>
+ <button id="arrow" onclick="start()">🏹</button>
+</div>
+
+<div id="shot">➶</div>
+
+<div class="card" id="next">
+ <h1>Welcome Tanha! 🌸</h1>
+ <p class="sub">Your little magical world begins now...</p>
+ <div style="font-size:65px">🦋💗🌷</div>
+</div>
+
 <script>
-function hit(){
- let h=document.getElementById("heart");
- h.innerHTML="💥";
+function start(){
+ const arrow=document.getElementById("shot");
+ const heart=document.getElementById("heart");
+
+ arrow.style.display="block";
+ arrow.style.left="10%";
+ arrow.style.top="65%";
+
+ arrow.animate([
+  {left:"10%",top:"65%",transform:"rotate(-15deg)"},
+  {left:"48%",top:"35%",transform:"rotate(-15deg)"}
+ ],{duration:650,fill:"forwards"});
+
  setTimeout(()=>{
- document.body.innerHTML="<h1>Welcome Tanha! 🌸</h1>";
- },1000);
+  heart.classList.add("pop");
+  document.getElementById("first").style.opacity="0";
+
+  setTimeout(()=>{
+   document.getElementById("first").style.display="none";
+   arrow.style.display="none";
+   document.getElementById("next").style.display="block";
+  },500);
+ },650);
+}
+
+for(let i=0;i<18;i++){
+ let s=document.createElement("span");
+ s.className="float";
+ s.innerHTML=["💗","💕","✨","🌸"][i%4];
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(5+Math.random()*7)+"s";
+ s.style.animationDelay=Math.random()*8+"s";
+ s.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(s);
 }
 </script>
+
 </body>
 </html>
