@@ -1,420 +1,456 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Love Story ❤️</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Tanha ♡</title>
 <style>
 *{box-sizing:border-box}
+:root{--pink:#ed79a9;--deep:#a94c78}
 body{
- margin:0;
- background:#19091f;
- color:white;
- font-family:Arial,sans-serif;
- overflow:hidden;
+ margin:0;font-family:Georgia,serif;color:#85435f;
+ text-align:center;overflow-x:hidden;
+ background:#ffeaf2;
 }
 .page{
- display:none;
- height:100vh;
- width:100%;
- padding:25px 18px;
- text-align:center;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- background:radial-gradient(circle,#64264f,#19091f);
- position:relative;
- overflow:hidden;
+ display:none;min-height:100vh;padding:35px 16px;
+ align-items:center;justify-content:center;flex-direction:column;
+ position:relative;isolation:isolate;overflow:hidden;
 }
-.page.active{display:flex;animation:show 1s}
-@keyframes show{
- from{opacity:0;transform:scale(.95)}
- to{opacity:1;transform:scale(1)}
+.page.active{display:flex;animation:appear .8s ease}
+.page:before{
+ content:"";position:absolute;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 15% 20%,#fff9 0 2px,transparent 3px),
+ radial-gradient(circle at 80% 70%,#fff9 0 2px,transparent 3px),
+ linear-gradient(145deg,#ffe1ed,#fff7fb,#f8d7e8);
+ background-size:45px 45px,60px 60px,cover;
+ animation:bgmove 18s linear infinite;
 }
-h1{color:#ffafd1;text-shadow:0 0 20px pink}
-p{line-height:1.7}
-button,.pick{
- border:0;
- padding:13px 23px;
- border-radius:30px;
- background:#ff4f9a;
- color:white;
- font-size:16px;
- margin:10px;
- cursor:pointer;
+.page:nth-of-type(2):before{background:linear-gradient(140deg,#fbd6e8,#fff8fb,#eacdf8)}
+.page:nth-of-type(3):before{background:linear-gradient(140deg,#ffe0e8,#f9d5f2,#fff5f9)}
+.page:nth-of-type(4):before{background:linear-gradient(140deg,#f8d8ed,#fff6fa,#f5d6e8)}
+.page:nth-of-type(5):before{background:linear-gradient(140deg,#ffe7ed,#f5d9f4,#fff8fb)}
+.page:nth-of-type(6):before{background:linear-gradient(140deg,#f9d8e9,#fff2f7,#e9d9fa)}
+.page:nth-of-type(7):before{background:linear-gradient(140deg,#ffe2ef,#fff7fa,#f7d3e8)}
+.page:nth-of-type(8):before{background:linear-gradient(140deg,#ffd9e9,#fff1f7,#eacff2)}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bgmove{to{background-position:100px 100px,120px 120px,center}}
+.card{
+ width:min(94vw,490px);padding:27px 19px;
+ border:1px solid #ffffffd9;border-radius:30px;
+ background:#ffffffb9;backdrop-filter:blur(14px);
+ box-shadow:0 18px 55px #a84b7625;
+ animation:cardin 1s ease;
 }
-.heart{
- font-size:120px;
- animation:beat 1s infinite;
- cursor:pointer;
+@keyframes cardin{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+h1{font-size:clamp(25px,7vw,35px);color:#d65d92;margin:17px 0}
+p{font-size:18px;line-height:1.7}
+button{
+ border:0;border-radius:30px;padding:13px 27px;margin:9px;
+ background:linear-gradient(135deg,#ffacd0,#df6c9e);
+ color:white;font-size:17px;cursor:pointer;
+ box-shadow:0 8px 20px #d65d9238;
+ transition:.25s;
 }
-@keyframes beat{
- 50%{transform:scale(1.2)}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 25px #d65d9250}
+input{
+ width:170px;padding:14px;border:2px solid #f2a8c8;
+ border-radius:16px;background:#fff9;text-align:center;
+ font-size:23px;color:#a94c78;letter-spacing:7px;
 }
-.rose{
- position:absolute;
- font-size:28px;
- animation:fall 5s linear forwards;
- pointer-events:none;
+.cat{width:160px;max-width:65vw;overflow:visible}
+.float{animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+.story{min-height:160px}
+.story p{
+ margin:10px 0;opacity:0;transform:translateY(12px);
+ animation:words .8s ease forwards;
 }
-@keyframes fall{
- from{transform:translateY(-100px) rotate(0);opacity:1}
- to{transform:translateY(110vh) rotate(360deg);opacity:0}
+@keyframes words{to{opacity:1;transform:translateY(0)}}
+#musicBtn{position:fixed;top:12px;right:12px;z-index:20;font-size:13px;padding:10px 15px}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;width:min(100%,450px);margin:15px auto;
 }
-.split{
- animation:split 1.5s forwards;
+.tile{
+ background:#ffffffd9;border:1px solid white;border-radius:23px;
+ padding:13px 7px;box-shadow:0 9px 25px #a94c7820;
+ cursor:pointer;transition:.3s;animation:float 3s ease-in-out infinite;
 }
-@keyframes split{
- to{transform:scale(0);opacity:0}
+.tile:nth-child(even){animation-delay:.8s}
+.tile:active{transform:scale(.94)}
+.tile .cat{width:115px}
+.tile p{font-size:14px;margin:5px}
+#popup{
+ display:none;position:fixed;inset:0;background:#57243f88;
+ z-index:40;align-items:center;justify-content:center;padding:20px;
 }
-.photo{
- width:125px;
- height:165px;
- object-fit:cover;
- border:5px solid white;
- border-radius:12px;
- box-shadow:0 0 20px pink;
- position:absolute;
- bottom:-200px;
- animation:photoUp 7s linear forwards;
+#popup.show{display:flex}
+.popupcard{
+ width:min(90vw,360px);background:#fff7fb;border-radius:28px;
+ padding:25px;box-shadow:0 15px 55px #4b1d3844;
+ animation:appear .4s ease;
 }
-@keyframes photoUp{
- 0%{bottom:-200px;opacity:0;transform:rotate(-8deg)}
- 15%{opacity:1}
- 100%{bottom:110vh;opacity:0;transform:rotate(8deg)}
+#no{position:relative}
+#celebrate{display:none}
+#celebrate.show{display:block}
+.dance{animation:dance .38s infinite alternate;transform-origin:bottom center}
+@keyframes dance{
+ 0%{transform:rotate(-14deg) translateY(0)}
+ 100%{transform:rotate(14deg) translateY(-15px)}
 }
-.frame{
- width:min(85vw,350px);
- height:240px;
- border:5px solid white;
- border-radius:20px;
- object-fit:cover;
- box-shadow:0 0 25px pink;
+.confetti{
+ position:fixed;top:-30px;z-index:60;pointer-events:none;
+ animation:fall 4s linear forwards;
 }
-.letter{
- background:#fff0f5;
- color:#9d285c;
- padding:25px;
- border-radius:15px;
- width:min(85vw,350px);
- min-height:140px;
- font-size:19px;
- box-shadow:0 0 20px pink;
+@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
+.heartfloat{
+ position:fixed;bottom:-35px;z-index:-1;pointer-events:none;
+ color:#e985b1;opacity:.35;animation:rise 9s linear infinite;
 }
-.gift{
- font-size:110px;
- cursor:pointer;
- animation:beat 1.5s infinite;
-}
-.hidden{display:none!important}
-.final{font-size:45px;color:pink}
-#counter{position:fixed;bottom:10px;left:0;width:100%;text-align:center;color:#ffd0e5;z-index:20;font-size:12px}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.smallnote{font-size:13px;color:#b66b8d}
 </style>
 </head>
-
 <body>
-<div id="app">
+
+<audio id="music" src="song.mp3" loop></audio>
+<button id="musicBtn" onclick="toggleMusic()">♫ Play Music</button>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="kitty" viewBox="0 0 200 220">
+ <path d="M145 165 Q193 164 176 125 Q166 110 180 100" fill="none" stroke="#e8b1c9" stroke-width="14" stroke-linecap="round"/>
+ <ellipse cx="100" cy="164" rx="53" ry="43" fill="#fff" stroke="#e8b1c9" stroke-width="2"/>
+ <path d="M47 91 L51 29 Q54 14 69 31 L87 49 Q103 43 120 49 L141 29 Q153 17 155 36 L156 92Z" fill="#fff" stroke="#e8b1c9" stroke-width="3"/>
+ <path d="M62 48 L64 34 L78 53Z M134 52 L147 34 L145 58Z" fill="#f3b4cc"/>
+ <ellipse cx="101" cy="94" rx="59" ry="53" fill="#fff" stroke="#e8b1c9" stroke-width="3"/>
+ <ellipse cx="79" cy="92" rx="5" ry="7" fill="#624552"/>
+ <ellipse cx="123" cy="92" rx="5" ry="7" fill="#624552"/>
+ <path d="M96 105 Q101 112 106 105" fill="none" stroke="#a85b78" stroke-width="2.5" stroke-linecap="round"/>
+ <ellipse cx="66" cy="108" rx="10" ry="6" fill="#ffc3d9"/>
+ <ellipse cx="137" cy="108" rx="10" ry="6" fill="#ffc3d9"/>
+ <path d="M80 150 Q100 165 120 150" fill="none" stroke="#e9b1c9" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
 
 <!-- PAGE 1 -->
 <section class="page active" id="p1">
-<h1>Hey Beautiful! ❤️</h1>
-<div class="heart">💗</div>
-<h2>Someone Special Is Here...</h2>
-<p>A Little Surprise Just For You</p>
-<p>Get Ready! 💕</p>
+ <div class="card">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1>Enter Your Birthday</h1>
+  <p class="smallnote">A little surprise is waiting for you ♡</p>
+  <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+  <br><button onclick="unlock()">Unlock ♡</button>
+  <p id="wrong" class="smallnote"></p>
+ </div>
 </section>
 
 <!-- PAGE 2 -->
 <section class="page" id="p2">
-<h1>Touch My Heart ❤️</h1>
-<div class="heart" id="touchHeart" onclick="breakHeart()">❤️</div>
-<p>একবার হার্টে টাচ করো...</p>
+ <div class="card">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1>Dear Tanha ♡</h1>
+  <div class="story" id="s2"></div>
+  <button onclick="go(3)">Continue →</button>
+ </div>
 </section>
 
 <!-- PAGE 3 -->
 <section class="page" id="p3">
-<h1>A Shower of Roses 🌹</h1>
-<div class="final">🌹 💗 🌹</div>
-<p>You Deserve All The Flowers</p>
+ <div class="card">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1>I'm Sorry</h1>
+  <div class="story" id="s3"></div>
+  <button onclick="go(4)">Next →</button>
+ </div>
 </section>
 
 <!-- PAGE 4 -->
 <section class="page" id="p4">
-<h1>Our Beautiful Pictures 📸</h1>
-<p>তোমার ছবিগুলো সিলেক্ট করো</p>
-<label class="pick">
-📷 Pick Photos
-<input type="file" id="photos" accept="image/*" multiple hidden>
-</label>
-<div id="photoArea" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"></div>
-<p id="photoMsg">ছবি সিলেক্ট করলে অটোমেটিক চলবে ❤️</p>
-<button onclick="startPhotos()">Start Memories 💗</button>
+ <div class="card">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1>From My Heart</h1>
+  <div class="story" id="s4"></div>
+  <button onclick="go(5)">Next →</button>
+ </div>
 </section>
 
 <!-- PAGE 5 -->
 <section class="page" id="p5">
-<h1>Your Beautiful Eyes 👀</h1>
-<video id="video" class="frame" controls playsinline></video>
-<label class="pick">
-🎬 Pick Video
-<input type="file" id="videoFile" accept="video/*" hidden>
-</label>
-<p>ভিডিও শেষ হলে পরের পেজে যাবে</p>
-<button onclick="next(6)">Skip Video →</button>
+ <div class="card">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1>Beautiful Memories</h1>
+  <div class="story" id="s5"></div>
+  <button onclick="go(6)">Next →</button>
+ </div>
 </section>
 
 <!-- PAGE 6 -->
 <section class="page" id="p6">
-<h1>Open My Letters 💌</h1>
-<div class="letter">
-<div id="letterText">তোমার জন্য একটি চিঠি আছে ❤️</div>
-</div>
-<button id="letterBtn" onclick="openLetter()">Open Letter 💌</button>
-<p id="letterCount"></p>
+ <div class="card">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1>One Last Thing</h1>
+  <div class="story" id="s6"></div>
+  <button onclick="go(7)">One more page →</button>
+ </div>
 </section>
 
 <!-- PAGE 7 -->
 <section class="page" id="p7">
-<h1>Your Favorite Song 🎵</h1>
-<div class="final">🎶 💗 🎶</div>
-<audio id="audio" controls></audio>
-<label class="pick">
-🎵 Pick Your Song
-<input type="file" id="songFile" accept="audio/*" hidden>
-</label>
-<p>গান শেষ হলে পরের পেজে যাবে</p>
-<button onclick="next(8)">Skip Song →</button>
+ <h1>Little Messages For You ♡</h1>
+ <p>Tap each cute kitty to see a message.</p>
+ <div class="gallery">
+
+  <div class="tile" onclick="openMsg(0)">
+   <svg class="cat float" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <path d="M90 106 Q101 121 113 106" fill="none" stroke="#a85b78" stroke-width="3"/>
+    <path d="M100 23 Q90 10 100 4 Q110 10 100 23" fill="#ff8db8"/>
+   </svg>
+   <p>Happy kitty ♡</p>
+  </div>
+
+  <div class="tile" onclick="openMsg(1)">
+   <svg class="cat float" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <path d="M91 104 Q100 97 109 104 Q100 116 91 104" fill="#e86b9e"/>
+    <path d="M150 55 Q139 43 150 34 Q161 43 150 55" fill="#ff8db8"/>
+    <path d="M165 75 Q154 63 165 54 Q176 63 165 75" fill="#ff8db8"/>
+   </svg>
+   <p>Little kiss 💋</p>
+  </div>
+
+  <div class="tile" onclick="openMsg(2)">
+   <svg class="cat float" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <path d="M75 88 Q80 80 86 88 M116 88 Q122 80 128 88" fill="none" stroke="#624552" stroke-width="3"/>
+    <path d="M80 112 Q100 100 120 112" fill="none" stroke="#a85b78" stroke-width="3"/>
+    <path d="M78 113 Q72 128 81 129 Q88 124 78 113 M124 113 Q118 128 127 129 Q134 124 124 113" fill="#8dc9ee"/>
+   </svg>
+   <p>Sorry kitty 🥺</p>
+  </div>
+
+  <div class="tile" onclick="openMsg(3)">
+   <svg class="cat float" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <path d="M74 85 Q82 77 90 85 M112 85 Q120 77 128 85" fill="none" stroke="#624552" stroke-width="3"/>
+    <path d="M88 110 Q100 105 112 110" fill="none" stroke="#a85b78" stroke-width="3"/>
+    <path d="M55 74 Q65 64 74 74" fill="none" stroke="#ff8db8" stroke-width="5"/>
+   </svg>
+   <p>Shy kitty 🌸</p>
+  </div>
+
+  <div class="tile" onclick="openMsg(4)">
+   <svg class="cat float" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <rect x="51" y="145" width="98" height="43" rx="8" fill="#ffb8d1" stroke="#e58bac" stroke-width="2"/>
+    <text x="100" y="172" text-anchor="middle" font-size="17" fill="#a34870" font-weight="bold">I ♥ YOU</text>
+   </svg>
+   <p>Love kitty 💗</p>
+  </div>
+
+  <div class="tile" onclick="openMsg(5)">
+   <svg class="cat float" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <path d="M73 91 Q80 78 87 91 M115 91 Q122 78 129 91" fill="none" stroke="#624552" stroke-width="3"/>
+    <path d="M90 107 Q101 121 114 107" fill="none" stroke="#a85b78" stroke-width="3"/>
+    <path d="M155 120 Q177 102 181 80" fill="none" stroke="#e9b1c9" stroke-width="8" stroke-linecap="round"/>
+    <path d="M174 80 L181 65 L187 81" fill="none" stroke="#e9b1c9" stroke-width="6" stroke-linecap="round"/>
+   </svg>
+   <p>Waving kitty ✨</p>
+  </div>
+
+ </div>
+ <button onclick="go(8)">Final Page ♡</button>
 </section>
+
+<!-- MESSAGE POPUP -->
+<div id="popup">
+ <div class="popupcard">
+  <svg class="cat float"><use href="#kitty"/></svg>
+  <h1 id="msgTitle"></h1>
+  <p id="msgText"></p>
+  <button onclick="closeMsg()">Aww ♡</button>
+ </div>
+</div>
 
 <!-- PAGE 8 -->
 <section class="page" id="p8">
-<h1>Our Little Memories 🥹</h1>
-<div class="final">💕 🌸 💕</div>
-<p>Some moments become beautiful memories.</p>
-<p>Some memories stay forever in the heart.</p>
-<button onclick="next(9)">Continue ❤️</button>
-</section>
+ <div class="card">
+  <svg class="cat float" viewBox="0 0 200 220">
+   <use href="#kitty"/>
+   <path d="M78 100 Q71 111 78 117 Q85 111 78 100 M124 100 Q117 111 124 117 Q131 111 124 100" fill="#83c9ed"/>
+   <path d="M91 110 Q100 104 109 110" fill="none" stroke="#a85b78" stroke-width="3"/>
+  </svg>
+  <h1>Will you forgive me, Tanha?</h1>
+  <p id="answer">I'm truly sorry. I hope you can forgive me. ♡</p>
+  <button id="yes" onclick="forgive()">YES 💗</button>
+  <button id="no" onclick="runAway()">NO</button>
 
-<!-- PAGE 9 -->
-<section class="page" id="p9">
-<h1>My Promises 🤝</h1>
-<div class="letter" id="promiseText">
-I will always try to make you smile. ❤️
-</div>
-<button onclick="nextPromise()">Next Promise 💗</button>
+  <div id="celebrate">
+   <svg class="cat dance" viewBox="0 0 200 220">
+    <use href="#kitty"/>
+    <path d="M91 106 Q100 120 111 106" fill="none" stroke="#a85b78" stroke-width="3"/>
+    <path d="M25 65 Q15 50 25 40 Q35 50 25 65 M170 60 Q160 45 170 35 Q180 45 170 60" fill="#ff91bd"/>
+   </svg>
+   <h1 id="thanks">Thank you!</h1>
+   <p id="thanks2">Thank you, Tanha! ♡</p>
+   <p>Keep smiling, always! ✨</p>
+  </div>
+ </div>
 </section>
-
-<!-- PAGE 10 -->
-<section class="page" id="p10">
-<h1>One Last Surprise 🎁</h1>
-<div class="gift" id="gift" onclick="openGift()">🎁</div>
-<p id="giftText">Open Your Surprise!</p>
-</section>
-
-<!-- PAGE 11 -->
-<section class="page" id="p11">
-<h1 class="final">Forever & Always ❤️</h1>
-<div class="heart">💗</div>
-<h2>You Are My Favorite Person</h2>
-<p>No Matter What Happens, You Will Always Be Special To Me.</p>
-<h1>I Love You! ❤️</h1>
-</section>
-
-<div id="counter">Page 1 / 11</div>
-</div>
 
 <script>
-let current=1;
-let timer=null;
-let photoTimer=null;
-let photoFiles=[];
-let photoIndex=0;
+const stories={
+ s2:[
+  "I have something to tell you...",
+  "Please read these words from my heart.",
+  "I wanted to say them for a long time. ♡"
+ ],
+ s3:[
+  "I'm truly sorry, Tanha.",
+  "I know I made mistakes.",
+  "I never wanted to hurt you.",
+  "Please forgive me if you can."
+ ],
+ s4:[
+  "Sometimes I wish I could change the past.",
+  "I wish I had understood your feelings better.",
+  "I truly regret the moments I hurt you."
+ ],
+ s5:[
+  "Some memories will always be special.",
+  "Thank you for the moments we shared.",
+  "I hope life brings you happiness."
+ ],
+ s6:[
+  "I don't expect you to forget everything.",
+  "I just wanted you to know that I'm sorry.",
+  "Your happiness matters. Always. ♡"
+ ]
+};
 
-function next(n){
- clearTimeout(timer);
- clearInterval(photoTimer);
- current=n;
+const messages=[
+ ["A little love ♡","I love you আপি 💗"],
+ ["A sweet kiss 💋","Sending you a sweet kiss!"],
+ ["I'm sorry 🥺","Sorry, একটু দুষ্টুমি করছি।"],
+ ["Don't be upset 🌸","কিছু মনে নিয়েন না।"],
+ ["You are special 💗","You are very special."],
+ ["Always smile ✨","Always keep smiling."]
+];
 
- document.querySelectorAll('.page').forEach(p=>{
-   p.classList.remove('active');
+let musicOn=false;
+function toggleMusic(){
+ const music=document.getElementById("music");
+ const btn=document.getElementById("musicBtn");
+ if(!musicOn){
+  music.play().then(()=>{
+   musicOn=true;btn.textContent="♫ Pause Music";
+  }).catch(()=>{
+   btn.textContent="Add song.mp3";
+   alert("song.mp3 ফাইলটি index.html-এর পাশে রাখো। তারপর আবার Play Music চাপো।");
+  });
+ }else{
+  music.pause();musicOn=false;btn.textContent="♫ Play Music";
+ }
+}
+function showPage(n){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("p"+n).classList.add("active");
+ window.scrollTo(0,0);
+ if(stories["s"+n])writeStory("s"+n);
+}
+function go(n){showPage(n)}
+function unlock(){
+ if(document.getElementById("code").value==="2009"){
+  showPage(2);
+  const music=document.getElementById("music");
+  music.play().then(()=>{
+   musicOn=true;
+   document.getElementById("musicBtn").textContent="♫ Pause Music";
+  }).catch(()=>{});
+ }else{
+  document.getElementById("wrong").textContent="Wrong code. Try again ♡";
+ }
+}
+function writeStory(id){
+ const box=document.getElementById(id);
+ box.innerHTML="";
+ stories[id].forEach((line,i)=>{
+  const p=document.createElement("p");
+  p.textContent=line;
+  p.style.animationDelay=(i*1.5)+"s";
+  box.appendChild(p);
  });
-
- document.getElementById('p'+n).classList.add('active');
- document.getElementById('counter').innerText='Page '+n+' / 11';
-
- if(n===1) timer=setTimeout(()=>next(2),5000);
- if(n===3){
-   startRoses();
-   timer=setTimeout(()=>next(4),6000);
- }
- if(n===5){
-   let v=document.getElementById('video');
-   if(v.src) v.play().catch(()=>{});
- }
- if(n===7){
-   let a=document.getElementById('audio');
-   if(a.src) a.play().catch(()=>{});
- }
- if(n===10){
-   timer=setTimeout(()=>{},100000);
+}
+function openMsg(i){
+ document.getElementById("msgTitle").textContent=messages[i][0];
+ document.getElementById("msgText").textContent=messages[i][1];
+ document.getElementById("popup").classList.add("show");
+}
+function closeMsg(){
+ document.getElementById("popup").classList.remove("show");
+}
+function runAway(){
+ const b=document.getElementById("no");
+ const maxX=Math.max(10,window.innerWidth-b.offsetWidth-20);
+ const maxY=Math.max(10,window.innerHeight-b.offsetHeight-20);
+ b.style.position="fixed";
+ b.style.left=Math.random()*maxX+"px";
+ b.style.top=Math.random()*maxY+"px";
+}
+function makeConfetti(){
+ const shapes=["♥","♡","✦","✧","❀","★"];
+ const colors=["#ff69a7","#f4a6c8","#d98fbd","#ffc6dc","#c99be8"];
+ for(let i=0;i<85;i++){
+  const item=document.createElement("span");
+  item.className="confetti";
+  item.textContent=shapes[Math.floor(Math.random()*shapes.length)];
+  item.style.left=Math.random()*100+"vw";
+  item.style.color=colors[Math.floor(Math.random()*colors.length)];
+  item.style.fontSize=(13+Math.random()*20)+"px";
+  item.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),6500);
  }
 }
+function forgive(){
+ document.getElementById("answer").style.display="none";
+ document.getElementById("yes").style.display="none";
+ document.getElementById("no").style.display="none";
+ document.getElementById("celebrate").classList.add("show");
+ makeConfetti();
 
-function startRoses(){
- let page=document.getElementById('p3');
- let symbols=['🌹','🌸','💗','💕'];
- let count=0;
- let interval=setInterval(()=>{
-  let r=document.createElement('div');
-  r.className='rose';
-  r.innerText=symbols[Math.floor(Math.random()*symbols.length)];
-  r.style.left=Math.random()*100+'%';
-  r.style.animationDuration=(3+Math.random()*3)+'s';
-  page.appendChild(r);
-  setTimeout(()=>r.remove(),6000);
-  count++;
-  if(count>35) clearInterval(interval);
- },200);
-}
-
-function breakHeart(){
- let h=document.getElementById('touchHeart');
- h.classList.add('split');
- for(let i=0;i<30;i++){
-  let r=document.createElement('div');
-  r.className='rose';
-  r.innerText=['🌹','❤️','💗','🌸'][i%4];
-  r.style.left=Math.random()*100+'%';
-  r.style.top=Math.random()*100+'%';
-  document.getElementById('p2').appendChild(r);
+ const title=document.getElementById("thanks");
+ const subtitle=document.getElementById("thanks2");
+ const lines=[
+  ["Thank you, Tanha! 💗","You made this moment special."],
+  ["Yayyy! ✨","Sending you lots of happiness!"],
+  ["Keep smiling! 🌸","Thank you, thank you! ♡"]
+ ];
+ let i=0;
+ function nextLine(){
+  if(i>=lines.length)return;
+  title.textContent=lines[i][0];
+  subtitle.textContent=lines[i][1];
+  i++;
+  setTimeout(nextLine,2300);
  }
- setTimeout(()=>next(3),1800);
+ nextLine();
 }
-
-/* Photos */
-document.getElementById('photos').onchange=function(e){
- photoFiles=Array.from(e.target.files);
- document.getElementById('photoMsg').innerText=
- photoFiles.length+' টি ছবি সিলেক্ট হয়েছে ❤️';
-};
-
-function startPhotos(){
- if(!photoFiles.length){
-  alert('আগে ছবি সিলেক্ট করো!');
-  return;
- }
- photoIndex=0;
- showPhoto();
+for(let i=0;i<15;i++){
+ const h=document.createElement("span");
+ h.className="heartfloat";
+ h.textContent="♡";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*22)+"px";
+ h.style.animationDelay=Math.random()*9+"s";
+ document.body.appendChild(h);
 }
-
-function showPhoto(){
- if(current!==4 || !photoFiles.length) return;
-
- let file=photoFiles[photoIndex];
- let img=document.createElement('img');
- let url=URL.createObjectURL(file);
- img.src=url;
- img.className='photo';
- img.style.left=(10+Math.random()*65)+'%';
- document.getElementById('photoArea').appendChild(img);
-
- setTimeout(()=>{
-  img.remove();
-  URL.revokeObjectURL(url);
- },7500);
-
- photoIndex++;
-
- if(photoIndex>=photoFiles.length){
-  photoTimer=setTimeout(()=>next(5),7500);
- }else{
-  photoTimer=setTimeout(showPhoto,1500);
- }
-}
-
-/* Video */
-document.getElementById('videoFile').onchange=function(e){
- let file=e.target.files[0];
- if(!file)return;
- let v=document.getElementById('video');
- v.src=URL.createObjectURL(file);
- v.play().catch(()=>{});
-};
-
-document.getElementById('video').onended=function(){
- next(6);
-};
-
-/* Letters */
-let letters=[
- 'তোমার হাসিটা আমার খুব প্রিয়। ❤️',
- 'তুমি আমার কাছে অনেক স্পেশাল। 💗',
- 'তোমার সঙ্গে কাটানো মুহূর্তগুলো সুন্দর। 🌹',
- 'সবসময় এভাবেই হাসিখুশি থেকো। 🥰',
- 'তুমি সত্যিই অনেক সুন্দর একজন মানুষ। 💕'
-];
-let letterIndex=0;
-
-function openLetter(){
- if(letterIndex<letters.length){
-  document.getElementById('letterText').innerText=letters[letterIndex];
-  letterIndex++;
-  document.getElementById('letterCount').innerText=
-  letterIndex+' / '+letters.length+' Letters Opened';
- }else{
-  next(7);
- }
- if(letterIndex===letters.length){
-  document.getElementById('letterBtn').innerText='Finish ❤️';
-  document.getElementById('letterBtn').onclick=()=>next(7);
- }
-}
-
-/* Music */
-document.getElementById('songFile').onchange=function(e){
- let file=e.target.files[0];
- if(!file)return;
- let a=document.getElementById('audio');
- a.src=URL.createObjectURL(file);
- a.play().catch(()=>{});
-};
-
-document.getElementById('audio').onended=function(){
- next(8);
-};
-
-/* Promises */
-let promises=[
- 'I will always try to make you smile. ❤️',
- 'I will always respect you. 💗',
- 'I will always wish the best for you. 🌹',
- 'You will always be special to me. 💕',
- 'Keep smiling, always! 🥰'
-];
-let promiseIndex=0;
-
-function nextPromise(){
- promiseIndex++;
- if(promiseIndex>=promises.length){
-  next(10);
- }else{
-  document.getElementById('promiseText').innerText=
-  promises[promiseIndex];
- }
-}
-
-/* Gift */
-function openGift(){
- document.getElementById('gift').innerText='💝';
- document.getElementById('giftText').innerText=
- 'A little gift from my heart! ❤️';
- setTimeout(()=>next(11),3500);
-}
-
-/* Start */
-next(1);
 </script>
 </body>
 </html>
